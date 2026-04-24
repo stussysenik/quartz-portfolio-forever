@@ -4,7 +4,7 @@
 >
 > A living proof surface. Not a portfolio — a working prototype you can verify.
 
-**Live Site:** [https://stussysenik.com](https://stussysenik.com) *(update after deployment)*
+**Live Site:** *(Deploy via Vercel — see [Deployment](#deployment))*
 
 ---
 
@@ -180,22 +180,35 @@ To add a new page, create a new `.md` file in `content/`. Quartz will automatica
 
 ## Deployment
 
+### Vercel (Recommended)
+
+This repo includes `vercel.json` with the correct build settings.
+
+```bash
+# Install Vercel CLI if you haven't
+npm i -g vercel
+
+# Login (one-time)
+vercel login
+
+# Deploy
+vercel --prod
+```
+
+**Build settings (already configured in `vercel.json`):**
+- Build command: `npm run build`
+- Output directory: `public`
+
+### Netlify
+
+1. Connect your GitHub repo to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `public`
+4. Deploy
+
 ### GitHub Pages
 
-1. Push this repo to GitHub
-2. Go to **Settings → Pages**
-3. Set source to **Deploy from a branch**
-4. Select the branch you want to deploy (e.g., `v4`)
-5. The site will build and deploy automatically
-
-> **Note:** Ensure the repo is set to **private** if you don't want the source public.
-
-### Vercel / Netlify
-
-1. Connect your GitHub repo to Vercel or Netlify
-2. Set build command: `npm run build`
-3. Set output directory: `public`
-4. Deploy
+> **Note:** GitHub Pages requires a Pro plan for private repositories. If your repo is public, you can enable Pages in **Settings → Pages** and use the included GitHub Actions workflow (`.github/workflows/deploy.yml`).
 
 ---
 
