@@ -1,188 +1,231 @@
-# Quartz 4
+# Stüssy Senik — Portfolio
 
-> A fast, batteries-included static-site generator that transforms Markdown content into fully functional websites. Built for publishing personal notes, documentation, and digital gardens.
+> **Design Engineer · AI-Native Products · Computer Vision Researcher**
+>
+> A living proof surface. Not a portfolio — a working prototype you can verify.
+
+**Live Site:** [https://stussysenik.com](https://stussysenik.com) *(update after deployment)*
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Main Entry Points](#main-entry-points)
-  - [Configuration](#configuration)
-  - [Content](#content)
-  - [CLI Bootstrap](#cli-bootstrap)
-- [How to Run](#how-to-run)
-  - [Development (with live reload)](#development-with-live-reload)
-  - [Production Build](#production-build)
-  - [Other CLI Commands](#other-cli-commands)
-- [Intended Behavior](#intended-behavior)
-  - [Build Pipeline](#build-pipeline)
-  - [Hot Reload](#hot-reload)
-  - [Output](#output)
-- [Customization](#customization)
+- [Why This Exists](#why-this-exists)
+- [How It Works](#how-it-works)
+- [Quick Start](#quick-start)
+  - [Prerequisites](#prerequisites)
+  - [Install](#install)
+  - [Run](#run)
+  - [Build](#build)
 - [Project Structure](#project-structure)
+- [Content](#content)
+- [Configuration](#configuration)
+- [Deployment](#deployment)
+  - [GitHub Pages](#github-pages)
+  - [Vercel / Netlify](#vercel--netlify)
+- [Scripts Reference](#scripts-reference)
+- [Tech Stack](#tech-stack)
 
 ---
 
-## Overview
+## Why This Exists
 
-This repository is a Quartz v4 installation. It reads Markdown files from a `content/` directory, processes them through a plugin-based pipeline (frontmatter, syntax highlighting, LaTeX, Obsidian-style links, etc.), and emits a static website to `public/`.
+This is not a template. It is a custom operating system for proving capability.
 
-**Key traits:**
-- Single-page app (SPA) feel with client-side navigation (`enableSPA: true`)
-- Popover link previews
-- Full-text search, graph view, backlinks, and table of contents
-- Obsidian-flavored Markdown support (wikilinks, callouts, embeds)
-- Git-aware `created`/`modified` dates
+Most portfolios show *pictures* of work. This portfolio shows *the work itself* — live URLs, real interactions, real code. Every surface is evidence:
 
----
+- **`/works`** — 12+ shipped projects with live links
+- **`/cv`** — Role history with outcomes, not responsibilities
+- **`/labs`** — WebGPU/WASM/Computer Vision experiments
+- **`/computer-vision`** — Deep-dive into CV trajectory and pipeline
+- **`/process`** — How the work gets done (Problem → Constraint → Metric)
 
-## Prerequisites
-
-| Requirement | Version |
-|-------------|---------|
-| Node.js     | >= 22   |
-| npm         | >= 10.9.2 |
-
-> Ensure your environment matches these versions before installing.
+The site is built on [Quartz v4](https://quartz.jzhao.xyz), a fast, batteries-included static-site generator that transforms Markdown into fully functional websites with SPA navigation, full-text search, graph views, and backlinks.
 
 ---
 
-## Installation
+## How It Works
 
-Install all dependencies with:
+Quartz reads Markdown files from `content/`, processes them through a plugin-based pipeline, and emits a static website to `public/`.
+
+**Build Pipeline:**
+1. **Transpile** — `esbuild` bundles the build config
+2. **Parse** — Discovers all Markdown files in `content/`
+3. **Transform** — Runs through plugins (frontmatter, syntax highlighting, wikilinks, LaTeX, Mermaid diagrams)
+4. **Filter** — Excludes drafts and ignored patterns
+5. **Emit** — Writes HTML, RSS, sitemap, static assets, and OG images to `public/`
+
+**Hot Reload (dev mode):**
+- HTTP server hosts `public/`
+- WebSocket server pushes refresh notifications
+- File watchers auto-rebuild on changes to `.md`, `.ts`, `.tsx`, `.scss`
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+| Tool | Version |
+|------|---------|
+| Node.js | >= 22 |
+| npm | >= 10.9.2 |
+| *(or)* bun | latest |
+
+> `.npmrc` enforces `engine-strict=true`. Incompatible versions will fail to install.
+
+### Install
 
 ```bash
+# Using npm
 npm install
+
+# Using bun
+bun install
 ```
 
-> `.npmrc` enforces `engine-strict=true`, so installs will fail if your Node/npm versions are incompatible.
-
----
-
-## Main Entry Points
-
-### Configuration
-
-| File | Purpose |
-|------|---------|
-| `quartz.config.ts` | **Primary configuration.** Controls site metadata, theme (colors, fonts), analytics, ignored patterns, and the plugin pipeline (transformers, filters, emitters). |
-| `quartz.layout.ts` | **Layout configuration.** Defines which UI components appear on pages (search, graph, TOC, breadcrumbs, etc.) and their positions. |
-
-### Content
-
-| Path | Purpose |
-|------|---------|
-| `content/` | **Source Markdown files.** This is where you write your notes/pages. Treat it as your digital garden root. Defaults to `content/` but can be overridden with `-d`. |
-
-### CLI Bootstrap
-
-| File | Purpose |
-|------|---------|
-| `quartz/bootstrap-cli.mjs` | **CLI entry point.** Delegates to handlers in `quartz/cli/handlers.js`. You typically invoke it via `npx quartz <cmd>`. |
-
----
-
-## How to Run
-
-### Development (with live reload)
-
-Preview your site locally and rebuild automatically on changes:
+### Run
 
 ```bash
-npx quartz build --serve
+# Start dev server with live reload (port 8080)
+npm run dev
+
+# Or with bun
+bun run dev
 ```
 
-- **Default port:** `8080`
-- **WebSocket port (hot reload):** `3001`
-- **Default content dir:** `content/`
-- **Default output dir:** `public/`
+**Dev server features:**
+- Live reload on file changes
+- SPA-style client-side navigation
+- Full-text search and graph view
+- Automatic rebuild on content/config changes
 
-Options:
+### Build
 
 ```bash
-npx quartz build --serve --port 3000          # Custom port
-npx quartz build --serve -d ./my-notes        # Custom content directory
-npx quartz build --serve --watch              # Watch mode without serving
+# Production build (outputs to public/)
+npm run build
+
+# Or with bun
+bun run build
 ```
-
-### Production Build
-
-Generate the static site once without a dev server:
-
-```bash
-npx quartz build
-```
-
-Output is written to `public/` (or `-o <dir>`).
-
-### Other CLI Commands
-
-| Command | Description |
-|---------|-------------|
-| `npx quartz create` | Initialize or re-initialize the `content/` folder (empty, copy, or symlink). Also sets link resolution strategy. |
-| `npx quartz update` | Pull the latest upstream Quartz updates and reinstall dependencies. |
-| `npx quartz sync` | Commit, pull, and push content changes to your remote repository. |
-| `npx quartz restore` | Restore your content folder from Quartz's internal cache. |
-
----
-
-## Intended Behavior
-
-### Build Pipeline
-
-1. **Transpile:** `quartz/bootstrap-cli.mjs` uses `esbuild` to bundle `quartz/build.ts` into a cached build module.
-2. **Parse:** The build module discovers all Markdown files in `content/`.
-3. **Transform:** Each file runs through the configured **transformer plugins** (e.g., frontmatter parsing, syntax highlighting, wikilink resolution, LaTeX rendering).
-4. **Filter:** **Filter plugins** exclude pages (e.g., drafts).
-5. **Emit:** **Emitter plugins** write pages to disk (HTML, RSS, sitemap, static assets, OG images).
-
-### Hot Reload
-
-When using `--serve`:
-- A local HTTP server hosts the `public/` directory.
-- A WebSocket server notifies the browser to refresh after each rebuild.
-- File watchers monitor `.ts`, `.tsx`, `.scss`, `package.json`, and `quartz/static/**/*` for changes and trigger hard rebuilds automatically.
-
-### Output
-
-After `npx quartz build`, the `public/` directory contains:
-
-- Static HTML pages mirroring your content structure.
-- Precompiled JavaScript and CSS bundles.
-- Full-text search index.
-- RSS feed and sitemap.
-- Generated Open Graph images (if `CustomOgImages` is enabled).
-
----
-
-## Customization
-
-- **Site identity:** Edit `pageTitle`, `baseUrl`, and `analytics` in `quartz.config.ts`.
-- **Theme:** Adjust `theme.colors` and `theme.typography` in `quartz.config.ts`.
-- **Layout:** Add, remove, or reorder components in `quartz.layout.ts`.
-- **Plugins:** Enable/disable or configure plugins in the `plugins` object inside `quartz.config.ts`.
 
 ---
 
 ## Project Structure
 
 ```
-├── content/               # Your Markdown content
-├── quartz/
-│   ├── bootstrap-cli.mjs  # CLI entry point
-│   ├── build.ts           # Build orchestration
-│   ├── cfg.ts             # Config types
-│   ├── cli/               # CLI argument parsing & handlers
-│   ├── components/        # UI components (search, graph, TOC, etc.)
-│   ├── plugins/           # Transformer, filter, and emitter plugins
-│   ├── processors/        # Markdown/AST processing utilities
-│   ├── static/            # Static assets
-│   └── styles/            # SCSS stylesheets
-├── quartz.config.ts       # Site & plugin configuration
-├── quartz.layout.ts       # Page layout configuration
+├── content/                    # Markdown content (your digital garden)
+│   ├── index.md               # Homepage
+│   ├── cv.md                  # Experience & education
+│   ├── works.md               # Project showcase
+│   ├── labs.md                # WebGPU/WASM experiments
+│   ├── computer-vision.md     # CV research deep-dive
+│   └── process.md             # Design methodology
+├── quartz/                     # Quartz framework code
+│   ├── bootstrap-cli.mjs      # CLI entry point
+│   ├── build.ts               # Build orchestration
+│   ├── components/            # UI components (search, graph, TOC)
+│   ├── plugins/               # Transformer, filter, emitter plugins
+│   ├── static/                # Static assets
+│   └── styles/                # SCSS stylesheets
+├── quartz.config.ts            # Site configuration (title, theme, plugins)
+├── quartz.layout.ts            # Page layout configuration
 ├── package.json
 └── tsconfig.json
 ```
+
+---
+
+## Content
+
+All content lives in `content/` as Markdown files with YAML frontmatter.
+
+```markdown
+---
+title: Page Title
+description: Short description for SEO/OG tags
+---
+
+# Heading
+
+Your content here. Supports:
+- **Obsidian wikilinks**: `[[cv]]`, `[[works#project-name]]`
+- **Mermaid diagrams**: code blocks with `mermaid` language
+- **LaTeX math**: `$inline$` and `$$block$$`
+- **Syntax highlighting**: fenced code blocks
+- **Callouts**: `> [!info]` style blocks
+```
+
+To add a new page, create a new `.md` file in `content/`. Quartz will automatically pick it up on the next build.
+
+---
+
+## Configuration
+
+| File | Purpose |
+|------|---------|
+| `quartz.config.ts` | Site metadata, theme (colors, fonts), analytics, plugin pipeline |
+| `quartz.layout.ts` | Which UI components appear on pages and where |
+
+**Key config fields in `quartz.config.ts`:**
+- `pageTitle` — Site title
+- `baseUrl` — Domain for absolute URLs (`stussysenik.com`)
+- `theme.colors` — Light/dark mode color palette
+- `theme.typography` — Font families
+- `plugins.transformers` — Content processing plugins
+- `plugins.emitters` — Output generation plugins
+
+---
+
+## Deployment
+
+### GitHub Pages
+
+1. Push this repo to GitHub
+2. Go to **Settings → Pages**
+3. Set source to **Deploy from a branch**
+4. Select the branch you want to deploy (e.g., `v4`)
+5. The site will build and deploy automatically
+
+> **Note:** Ensure the repo is set to **private** if you don't want the source public.
+
+### Vercel / Netlify
+
+1. Connect your GitHub repo to Vercel or Netlify
+2. Set build command: `npm run build`
+3. Set output directory: `public`
+4. Deploy
+
+---
+
+## Scripts Reference
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| `dev` | `./quartz/bootstrap-cli.mjs build --serve` | Build and serve with live reload |
+| `build` | `./quartz/bootstrap-cli.mjs build` | One-time production build |
+| `docs` | `./quartz/bootstrap-cli.mjs build --serve -d docs` | Build docs folder |
+| `check` | `tsc --noEmit && npx prettier . --check` | Type check and format check |
+| `format` | `npx prettier . --write` | Auto-format code |
+| `test` | `tsx --test` | Run tests |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Quartz v4 (custom SSG) |
+| Language | TypeScript |
+| Styling | SCSS + CSS variables |
+| Components | Preact |
+| Bundler | esbuild |
+| Search | Flexsearch |
+| Diagrams | Mermaid (client-rendered) |
+| Math | KaTeX |
+| Package Mgr | npm / bun |
+
+---
+
+*Built with [Quartz v4](https://quartz.jzhao.xyz). Designed as proof, not theater.*
