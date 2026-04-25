@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+  <script>
+    (async function() {
+      let cloudinaryConfig = null;
+      try {
+        const res = await fetch('/api/cloudinary-config');
+        if (res.ok) {
+          const data = await res.json();
+          cloudinaryConfig = {
+            cloud_name: data.cloudName,
+            api_key: data.apiKey,
+            use_transformations: true,
+            default_transformations: [
+              [{ quality: "auto", fetch_format: "auto" }]
+            ]
+          };
+        }
+      } catch (e) {
+        console.warn('Cloudinary config not available, falling back to repo assets:', e);
+      }
+
+      const config = {
+        backend: {
+          name: "github",
+          repo: "stussysenik/quartz-portfolio-forever",
+          branch: "main",
+          base_url: "https://quartz-portfolio-forever.vercel.app",
+          auth_endpoint: "api/auth"
+        },
+        media_folder: "content/assets",
+        public_folder: "/assets",
+        collections: [
+          {
+            name: "pages",
+            label: "Pages",
+            folder: "content",
+            create: true,
+            slug: "{{slug}}",
+            extension: "md",
+            format: "frontmatter",
+            fields: [
+              { label: "Title", name: "title", widget: "string" },
+              { label: "Description", name: "description", widget: "string", required: false },
+              { label: "Draft", name: "draft", widget: "boolean", default: false, required: false },
+              { label: "Body", name: "body", widget: "markdown" }
+            ]
+          }
+        ]
+      };
+
+      if (cloudinaryConfig) {
+        config.media_library = {
+          name: "cloudinary",
+          output_filename_only: false,
+          config: cloudinaryConfig
+        };
+      }
+
+      CMS.init({ config });
+    })();
+  </script>
+</body>
+</html>

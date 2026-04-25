@@ -19,10 +19,13 @@
   - [Build](#build)
 - [Project Structure](#project-structure)
 - [Content](#content)
+  - [Media & Assets](#media--assets)
+  - [Chapters & Table of Contents](#chapters--table-of-contents)
+- [Content Admin (/admin)](#content-admin-admin)
 - [Configuration](#configuration)
 - [Deployment](#deployment)
-  - [GitHub Pages](#github-pages)
   - [Vercel / Netlify](#vercel--netlify)
+  - [GitHub Pages](#github-pages)
 - [Scripts Reference](#scripts-reference)
 - [Tech Stack](#tech-stack)
 
@@ -159,6 +162,122 @@ Your content here. Supports:
 
 To add a new page, create a new `.md` file in `content/`. Quartz will automatically pick it up on the next build.
 
+### Media & Assets
+
+Images, videos, PDFs, and any other non-Markdown files placed in `content/` are copied to `public/` during the build. They keep their relative folder paths.
+
+**Recommended workflow:**
+- Create a `content/assets/` folder for images and videos
+- Reference them in Markdown: `![alt text](/assets/photo.png)`
+- Or use Obsidian-style embeds: `![[assets/photo.png]]`
+
+**Supported rich content:**
+- **Images**: PNG, JPG, GIF, SVG, WebP
+- **Videos**: MP4, WebM (use HTML `<video>` tag for controls)
+- **Math**: `$inline$` and `$$block$$` via KaTeX
+- **Code**: Fenced blocks with language tags (Shiki highlighting)
+- **Diagrams**: Mermaid (` ```mermaid `) and Graphviz
+- **Embeds**: YouTube/Vimeo via standard Markdown links or iframe HTML
+
+### Chapters & Table of Contents
+
+Every page automatically generates a **Table of Contents** from its headings (H2, H3, etc.). This is already enabled in `quartz.config.ts` via `Plugin.TableOfContents()`.
+
+In Obsidian or Decap, "chapters" are just Markdown headings:
+
+```markdown
+## Introduction
+
+## Methodology
+
+### Data Collection
+
+### Training Pipeline
+
+## Results
+```
+
+These render as a clickable, collapsible TOC sidebar on every page.
+
+---
+
+## Content Admin (/admin)
+
+A lightweight **[Decap CMS](https://decapcms.org/)** admin panel is available at `/admin` for browser-based editing. This is ideal for quick fixes, mobile edits, or publishing from a device without Obsidian installed.
+
+### How it works
+
+1. Visit `https://quartz-portfolio-forever.vercel.app/admin`
+2. Click **Login with GitHub**
+3. Decap authenticates via a secure OAuth proxy (`/api/auth` → GitHub → `/api/callback`)
+4. Edit existing pages or create new ones directly in `content/`
+5. Save — Decap commits to GitHub, Vercel auto-redeploys
+
+### First-time setup
+
+You need a **GitHub OAuth App** (one per account, you don't need multiple):
+
+1. Go to **GitHub Settings → Developer Settings → OAuth Apps → New**
+2. **Application name**: `Stüssy Senik CMS`
+3. **Homepage URL**: `https://quartz-portfolio-forever.vercel.app`
+4. **Authorization callback URL**: `https://quartz-portfolio-forever.vercel.app/api/callback`
+5. Save and copy the **Client ID** and **Client Secret**
+
+Then add them to Vercel:
+
+```bash
+vercel env add GITHUB_OAUTH_CLIENT_ID production
+# Paste: Ov23liRME0uxIoTGUF76 (or your new one)
+
+vercel env add GITHUB_OAUTH_CLIENT_SECRET production
+# Paste your Client Secret
+```
+
+> **Note:** `GITHUB_OAUTH_CLIENT_SECRET` never leaves the server. It is only used by the `/api/callback` edge function to exchange the GitHub code for an access token.
+
+### Cloudinary Image Hosting (Recommended)
+
+By default, Decap saves uploaded images to `content/assets/` in the Git repo. For automatic optimization (WebP, responsive sizes, transforms), Cloudinary is configured as the media backend.
+
+**What you need:**
+
+1. A [Cloudinary](https://cloudinary.com/) account (free tier is plenty)
+2. Your **Cloud name** — found in your Cloudinary dashboard top-right
+3. Your **API Key** — already added (`396441579111621`)
+4. Your **API Secret** — found in your Cloudinary dashboard under Settings → API Keys
+
+**Add to Vercel:**
+
+```bash
+vercel env add CLOUDINARY_CLOUD_NAME production
+# e.g., stussysenik
+
+vercel env add CLOUDINARY_API_SECRET production
+# Paste your API Secret from Cloudinary dashboard
+```
+
+> `CLOUDINARY_API_KEY` is already set. The secret stays server-side; only the cloud name and key are exposed to the Decap client.
+
+**How it works:**
+- `/api/cloudinary-config` reads `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` from env vars and serves them to the Decap admin panel
+- The Decap media library widget opens Cloudinary's UI for drag-and-drop uploads
+- Uploaded images are stored on Cloudinary's CDN and referenced in Markdown as full URLs
+- Automatic `q_auto,f_auto` transformations serve the optimal format for each device
+
+**Fallback:** If Cloudinary env vars are missing, Decap falls back to repo-hosted assets (`content/assets/`).
+
+### Comparison: Obsidian vs Decap
+
+| Task | Best Tool | Why |
+|------|-----------|-----|
+| Drafting long-form content, math, diagrams | **Obsidian Desktop** | Live preview, wikilinks, drag-and-drop media |
+| Quick typo fix on phone | **Decap** (`/admin`) | Works in any browser, no install |
+| Adding images/videos | **Obsidian Desktop** | Drag-and-drop, auto-renames, folder management |
+| Emergency publish on the go | **Decap** (`/admin`) | Native mobile browser support |
+| Full graph/backlink view while writing | **Obsidian** | Native graph UI, backlinks pane |
+
+Many users keep both workflows: Obsidian for deep authoring, Decap for quick edits.
+
 ---
 
 ## Configuration
@@ -170,7 +289,7 @@ To add a new page, create a new `.md` file in `content/`. Quartz will automatica
 
 **Key config fields in `quartz.config.ts`:**
 - `pageTitle` — Site title
-- `baseUrl` — Domain for absolute URLs (`stussysenik.com`)
+- `baseUrl` — Domain for absolute URLs (`quartz-portfolio-forever.vercel.app`)
 - `theme.colors` — Light/dark mode color palette
 - `theme.typography` — Font families
 - `plugins.transformers` — Content processing plugins
@@ -237,6 +356,8 @@ vercel --prod
 | Search | Flexsearch |
 | Diagrams | Mermaid (client-rendered) |
 | Math | KaTeX |
+| CMS | Decap CMS (GitHub backend) |
+| Auth | GitHub OAuth (custom Vercel proxy) |
 | Package Mgr | npm / bun |
 
 ---

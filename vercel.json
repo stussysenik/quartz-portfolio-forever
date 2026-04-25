@@ -1,5 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/admin", "destination": "/static/admin/index.html" },
+    { "source": "/admin/", "destination": "/static/admin/index.html" }
+  ]
 }
