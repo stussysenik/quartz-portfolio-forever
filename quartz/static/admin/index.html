@@ -32,7 +32,9 @@
   <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
   <script>
     (async function() {
-      var siteUrl = window.location.origin || "https://quartz-portfolio-forever.vercel.app";
+      var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app";
+      var isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+      var siteUrl = isLocalhost ? window.location.origin : canonicalSiteUrl;
 
       var cloudinaryMediaLibrary = null;
       try {

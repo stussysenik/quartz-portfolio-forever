@@ -7,7 +7,11 @@ export default function handler(req, res) {
 
   const protocol = req.headers["x-forwarded-proto"] || "https"
   const host = req.headers.host
-  const redirectUri = `${protocol}://${host}/api/callback`
+  const requestOrigin = `${protocol}://${host}`
+  const isLocalRequest = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host || "")
+  const siteUrl = process.env.CMS_SITE_URL || "https://quartz-portfolio-forever.vercel.app"
+  const redirectUri =
+    process.env.GITHUB_OAUTH_CALLBACK_URL || `${isLocalRequest ? requestOrigin : siteUrl}/api/callback`
 
   const url = new URL("https://github.com/login/oauth/authorize")
   url.searchParams.set("client_id", clientId)

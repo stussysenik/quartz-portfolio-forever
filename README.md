@@ -233,7 +233,19 @@ vercel env add GITHUB_OAUTH_CLIENT_SECRET production
 # Paste your Client Secret
 ```
 
+Optional, but recommended so the server and CMS stay pinned to the same canonical origin:
+
+```bash
+vercel env add CMS_SITE_URL production
+# Paste: https://quartz-portfolio-forever.vercel.app
+
+vercel env add GITHUB_OAUTH_CALLBACK_URL production
+# Paste: https://quartz-portfolio-forever.vercel.app/api/callback
+```
+
 > **Note:** `GITHUB_OAUTH_CLIENT_SECRET` never leaves the server. It is only used by the `/api/callback` edge function to exchange the GitHub code for an access token.
+>
+> **Important:** the GitHub OAuth app must whitelist the exact callback URL. Localhost, preview deployments, and alternate domains will be rejected unless you add matching callback URLs in GitHub or keep the CMS pinned to the canonical production URL above.
 
 ### Cloudinary Image Hosting (Recommended)
 

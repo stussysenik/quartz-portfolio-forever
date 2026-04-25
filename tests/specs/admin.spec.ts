@@ -29,7 +29,8 @@ test.describe("Decap CMS Admin Panel", () => {
     await admin.goto("/static/admin/index.html")
     
     const content = await page.content()
-    expect(content).toContain("window.location.origin")
+    expect(content).toContain('var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app"')
+    expect(content).toContain("var siteUrl = isLocalhost ? window.location.origin : canonicalSiteUrl;")
   })
 
   test("admin has media library config", async ({ page }) => {
