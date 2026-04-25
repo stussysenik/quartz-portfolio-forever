@@ -21,15 +21,15 @@ test.describe("Decap CMS Admin Panel", () => {
     const config = await admin.verifyBackendConfig()
     expect(config.name).toBe("github")
     expect(config.repo).toBe("stussysenik/quartz-portfolio-forever")
-    expect(config.branch).toBe("main")
+    expect(config.branch).toBe("v4")
   })
 
   test("admin points to correct base URL", async ({ page }) => {
     const admin = new AdminPage(page)
     await admin.goto("/static/admin/index.html")
     
-    const baseUrl = await admin.getBaseUrl()
-    expect(baseUrl).toContain("quartz-portfolio-forever.vercel.app")
+    const content = await page.content()
+    expect(content).toContain("window.location.origin")
   })
 
   test("admin has media library config", async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe("Decap CMS Admin Panel", () => {
     await admin.goto("/static/admin/index.html")
     
     const authEndpoint = await admin.getAuthEndpointUrl()
-    expect(authEndpoint).toBe("api/auth")
+    expect(authEndpoint).toBe("/api/auth")
   })
 
   test("collections include pages", async ({ page }) => {

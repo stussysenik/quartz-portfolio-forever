@@ -1,71 +1,183 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Content Manager</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #f8f9fa; }
+    #loading {
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+      color: #495057; flex-direction: column; gap: 16px;
+    }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid #dee2e6;
+      border-top-color: #4263eb;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Loading content manager&hellip;</p>
+  </div>
+
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
   <script>
     (async function() {
-      let cloudinaryConfig = null;
+      var siteUrl = window.location.origin || "https://quartz-portfolio-forever.vercel.app";
+
+      var cloudinaryMediaLibrary = null;
       try {
-        const res = await fetch('/api/cloudinary-config');
-        if (res.ok) {
-          const data = await res.json();
-          cloudinaryConfig = {
-            cloud_name: data.cloudName,
-            api_key: data.apiKey,
-            use_transformations: true,
-            default_transformations: [
-              [{ quality: "auto", fetch_format: "auto" }]
-            ]
+        var resp = await fetch('/api/cloudinary-config');
+        if (resp.ok) {
+          var data = await resp.json();
+          cloudinaryMediaLibrary = {
+            name: "cloudinary",
+            output_filename_only: false,
+            config: {
+              cloud_name: data.cloudName,
+              api_key: data.apiKey,
+              use_transformations: true,
+              default_transformations: [
+                [{ quality: "auto", fetch_format: "auto" }]
+              ]
+            }
           };
         }
       } catch (e) {
-        console.warn('Cloudinary config not available, falling back to repo assets:', e);
+        console.warn('Cloudinary not available — media stored in content/assets:', e.message);
       }
 
-      const config = {
+      var config = {
+        load_config_file: false,
+        site_url: siteUrl,
+        logo_url: "/static/icon.png",
+        show_preview_links: true,
+        publish_mode: "editorial_workflow",
+
         backend: {
           name: "github",
           repo: "stussysenik/quartz-portfolio-forever",
-          branch: "main",
-          base_url: "https://quartz-portfolio-forever.vercel.app",
-          auth_endpoint: "api/auth"
+          branch: "v4",
+          base_url: siteUrl,
+          auth_endpoint: "/api/auth",
+          squash_merges: true,
+          open_authoring: false
         },
+
         media_folder: "content/assets",
         public_folder: "/assets",
+
+        slug: {
+          encoding: "ascii",
+          clean_accents: true,
+          sanitize_replacement: "-"
+        },
+
         collections: [
           {
             name: "pages",
             label: "Pages",
+            label_singular: "Page",
+            description: "Edit site pages — content, metadata, and publishing state",
             folder: "content",
             create: true,
+            delete: true,
             slug: "{{slug}}",
             extension: "md",
             format: "frontmatter",
+            summary: "{{fields.title}}",
+            identifier_field: "title",
+            sortable_fields: [
+              "commit_date",
+              "title",
+              "date",
+              "commit_author"
+            ],
+            view_filters: [
+              { label: "Published", field: "draft", pattern: false },
+              { label: "Drafts", field: "draft", pattern: true }
+            ],
+            view_groups: [
+              { label: "State", field: "draft" }
+            ],
+            editor: {
+              preview: false
+            },
             fields: [
-              { label: "Title", name: "title", widget: "string" },
-              { label: "Description", name: "description", widget: "string", required: false },
-              { label: "Draft", name: "draft", widget: "boolean", default: false, required: false },
-              { label: "Body", name: "body", widget: "markdown" }
+              {
+                label: "Title",
+                name: "title",
+                widget: "string",
+                required: true,
+                hint: "Page title — shown in browser tabs, headings, and navigation"
+              },
+              {
+                label: "Description",
+                name: "description",
+                widget: "text",
+                required: false,
+                hint: "Short description for search results (SEO) and link previews"
+              },
+              {
+                label: "Date",
+                name: "date",
+                widget: "datetime",
+                required: false,
+                hint: "Publication date for chronological ordering (e.g. 2026-04-26)",
+                picker_utc: false
+              },
+              {
+                label: "Tags",
+                name: "tags",
+                widget: "list",
+                required: false,
+                hint: "Categorize this page — used by the graph and tag explorer",
+                field: { label: "Tag", name: "tag", widget: "string" }
+              },
+              {
+                label: "Draft",
+                name: "draft",
+                widget: "boolean",
+                default: false,
+                required: false,
+                hint: "Draft pages are hidden from the live site. Toggle off to publish"
+              },
+              {
+                label: "Body",
+                name: "body",
+                widget: "markdown",
+                required: true,
+                modes: ["raw", "rich_text"],
+                hint: "Write in Markdown. Use [[Page Name]] for internal links. Upload images via the Media button in the toolbar"
+              }
             ]
           }
         ]
       };
 
-      if (cloudinaryConfig) {
-        config.media_library = {
-          name: "cloudinary",
-          output_filename_only: false,
-          config: cloudinaryConfig
-        };
+      if (cloudinaryMediaLibrary) {
+        config.media_library = cloudinaryMediaLibrary;
       }
 
       CMS.init({ config });
+
+      if (CMS.registerPreviewStyle) {
+        CMS.registerPreviewStyle("/index.css");
+      }
+
+      var loading = document.getElementById("loading");
+      if (loading) {
+        setTimeout(function() { loading.style.display = "none"; }, 600);
+      }
     })();
   </script>
 </body>
