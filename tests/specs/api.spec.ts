@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { test } from "@playwright/test"
 
 test.describe("API Endpoints (Vercel Serverless)", () => {
   test.skip(true, "API endpoints require Vercel serverless runtime — test on deployed site")

@@ -1,186 +1,344 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Content Manager</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; padding: 0; background: #f8f9fa; }
-    #loading {
-      display: flex; align-items: center; justify-content: center;
-      height: 100vh; font-family: system-ui, -apple-system, sans-serif;
-      color: #495057; flex-direction: column; gap: 16px;
-    }
-    .spinner {
-      width: 32px; height: 32px;
-      border: 3px solid #dee2e6;
-      border-top-color: #4263eb;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-  </style>
-</head>
-<body>
-  <div id="loading">
-    <div class="spinner"></div>
-    <p>Loading content manager&hellip;</p>
-  </div>
-
-  <script>window.CMS_MANUAL_INIT = true;</script>
-  <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
-  <script>
-    (async function() {
-      var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app";
-      var isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
-      var siteUrl = isLocalhost ? window.location.origin : canonicalSiteUrl;
-
-      var cloudinaryMediaLibrary = null;
-      try {
-        var resp = await fetch('/api/cloudinary-config');
-        if (resp.ok) {
-          var data = await resp.json();
-          cloudinaryMediaLibrary = {
-            name: "cloudinary",
-            output_filename_only: false,
-            config: {
-              cloud_name: data.cloudName,
-              api_key: data.apiKey,
-              use_transformations: true,
-              default_transformations: [
-                [{ quality: "auto", fetch_format: "auto" }]
-              ]
-            }
-          };
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Manager</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f8f9fa;
+      }
+      #loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: #495057;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid #dee2e6;
+        border-top-color: #4263eb;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
         }
-      } catch (e) {
-        console.warn('Cloudinary not available — media stored in content/assets:', e.message);
       }
+    </style>
+  </head>
+  <body>
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Loading content manager&hellip;</p>
+    </div>
 
-      var config = {
-        load_config_file: false,
-        site_url: siteUrl,
-        logo_url: "/static/icon.png",
-        show_preview_links: true,
-        publish_mode: "editorial_workflow",
+    <script>
+      window.CMS_MANUAL_INIT = true
+    </script>
+    <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script>
+      ;(async function () {
+        var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app"
+        var isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")
+        var siteUrl = isLocalhost ? window.location.origin : canonicalSiteUrl
+        var localPort = Number(window.location.port || 0)
+        var localProxyPort = Number.isFinite(localPort) && localPort > 0 ? localPort + 1 : 8081
+        var cmsProxyUrl = isLocalhost
+          ? window.location.protocol +
+            "//" +
+            window.location.hostname +
+            ":" +
+            localProxyPort +
+            "/api/v1"
+          : canonicalSiteUrl + "/api/v1"
 
-        backend: {
-          name: "github",
-          repo: "stussysenik/quartz-portfolio-forever",
-          branch: "v4",
-          base_url: siteUrl,
-          auth_endpoint: "/api/auth",
-          squash_merges: true,
-          open_authoring: false
-        },
-
-        media_folder: "content/assets",
-        public_folder: "/assets",
-
-        slug: {
-          encoding: "ascii",
-          clean_accents: true,
-          sanitize_replacement: "-"
-        },
-
-        collections: [
-          {
-            name: "pages",
-            label: "Pages",
-            label_singular: "Page",
-            description: "Edit site pages — content, metadata, and publishing state",
-            folder: "content",
-            create: true,
-            delete: true,
-            slug: "{{slug}}",
-            extension: "md",
-            format: "frontmatter",
-            summary: "{{fields.title}}",
-            identifier_field: "title",
-            sortable_fields: [
-              "commit_date",
-              "title",
-              "date",
-              "commit_author"
-            ],
-            view_filters: [
-              { label: "Published", field: "draft", pattern: false },
-              { label: "Drafts", field: "draft", pattern: true }
-            ],
-            view_groups: [
-              { label: "State", field: "draft" }
-            ],
-            editor: {
-              preview: false
-            },
-            fields: [
-              {
-                label: "Title",
-                name: "title",
-                widget: "string",
-                required: true,
-                hint: "Page title — shown in browser tabs, headings, and navigation"
-              },
-              {
-                label: "Description",
-                name: "description",
-                widget: "text",
-                required: false,
-                hint: "Short description for search results (SEO) and link previews"
-              },
-              {
-                label: "Date",
-                name: "date",
-                widget: "datetime",
-                required: false,
-                hint: "Publication date for chronological ordering (e.g. 2026-04-26)",
-                picker_utc: false
-              },
-              {
-                label: "Tags",
-                name: "tags",
-                widget: "list",
-                required: false,
-                hint: "Categorize this page — used by the graph and tag explorer",
-                field: { label: "Tag", name: "tag", widget: "string" }
-              },
-              {
-                label: "Draft",
-                name: "draft",
-                widget: "boolean",
-                default: false,
-                required: false,
-                hint: "Draft pages are hidden from the live site. Toggle off to publish"
-              },
-              {
-                label: "Body",
-                name: "body",
-                widget: "markdown",
-                required: true,
-                modes: ["raw", "rich_text"],
-                hint: "Write in Markdown. Use [[Page Name]] for internal links. Upload images via the Media button in the toolbar"
+        var cloudinaryMediaLibrary = null
+        if (!isLocalhost) {
+          try {
+            var resp = await fetch("/api/cloudinary-config")
+            if (resp.ok) {
+              var data = await resp.json()
+              cloudinaryMediaLibrary = {
+                name: "cloudinary",
+                output_filename_only: false,
+                config: {
+                  cloud_name: data.cloudName,
+                  api_key: data.apiKey,
+                  use_transformations: true,
+                  default_transformations: [[{ quality: "auto", fetch_format: "auto" }]],
+                },
               }
-            ]
+            }
+          } catch (e) {
+            console.warn("Cloudinary not available — media stored in content/assets:", e.message)
           }
-        ]
-      };
+        }
 
-      if (cloudinaryMediaLibrary) {
-        config.media_library = cloudinaryMediaLibrary;
-      }
+        var config = {
+          load_config_file: false,
+          site_url: siteUrl,
+          logo_url: "/static/icon.png",
+          show_preview_links: true,
+          publish_mode: isLocalhost ? "simple" : "editorial_workflow",
+          local_backend: isLocalhost ? { url: cmsProxyUrl } : false,
 
-      CMS.init({ config });
+          backend: {
+            name: "github",
+            repo: "stussysenik/quartz-portfolio-forever",
+            branch: "v4",
+            base_url: siteUrl,
+            auth_endpoint: "/api/auth",
+            squash_merges: true,
+            open_authoring: false,
+          },
 
-      if (CMS.registerPreviewStyle) {
-        CMS.registerPreviewStyle("/index.css");
-      }
+          media_folder: "content/assets",
+          public_folder: "/assets",
 
-      var loading = document.getElementById("loading");
-      if (loading) {
-        setTimeout(function() { loading.style.display = "none"; }, 600);
-      }
-    })();
-  </script>
-</body>
+          slug: {
+            encoding: "ascii",
+            clean_accents: true,
+            sanitize_replacement: "-",
+          },
+
+          collections: [
+            {
+              name: "pages",
+              label: "Pages",
+              label_singular: "Page",
+              description: "Edit site pages — content, metadata, and publishing state",
+              folder: "content",
+              create: true,
+              delete: true,
+              slug: "{{slug}}",
+              extension: "md",
+              format: "frontmatter",
+              summary: "{{fields.title}}",
+              identifier_field: "title",
+              sortable_fields: ["commit_date", "title", "date", "commit_author"],
+              view_filters: [
+                { label: "Published", field: "draft", pattern: false },
+                { label: "Drafts", field: "draft", pattern: true },
+              ],
+              view_groups: [{ label: "State", field: "draft" }],
+              editor: {
+                preview: true,
+              },
+              fields: [
+                {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  required: true,
+                  hint: "Page title — shown in browser tabs, headings, and navigation",
+                },
+                {
+                  label: "Description",
+                  name: "description",
+                  widget: "text",
+                  required: false,
+                  hint: "Short description for search results (SEO) and link previews",
+                },
+                {
+                  label: "Date",
+                  name: "date",
+                  widget: "datetime",
+                  required: false,
+                  hint: "Publication date for chronological ordering (e.g. 2026-04-26)",
+                  picker_utc: false,
+                },
+                {
+                  label: "Tags",
+                  name: "tags",
+                  widget: "list",
+                  required: false,
+                  hint: "Categorize this page — used by the graph and tag explorer",
+                  field: { label: "Tag", name: "tag", widget: "string" },
+                },
+                {
+                  label: "Draft",
+                  name: "draft",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                  hint: "Draft pages are hidden from the live site. Toggle off to publish",
+                },
+                {
+                  label: "Created",
+                  name: "created",
+                  widget: "hidden",
+                  required: false,
+                  default: "",
+                },
+                {
+                  label: "Updated",
+                  name: "updated",
+                  widget: "hidden",
+                  required: false,
+                  default: "",
+                },
+                {
+                  label: "Revision",
+                  name: "revision",
+                  widget: "hidden",
+                  required: false,
+                  default: 0,
+                },
+                {
+                  label: "Body",
+                  name: "body",
+                  widget: "markdown",
+                  required: true,
+                  modes: ["raw", "rich_text"],
+                  hint: "Write in Markdown. Use [[Page Name]] for internal links. Upload images via the Media button in the toolbar",
+                },
+              ],
+            },
+          ],
+        }
+
+        if (cloudinaryMediaLibrary) {
+          config.media_library = cloudinaryMediaLibrary
+        }
+
+        function normalizeAssetPath(rawPath) {
+          if (!rawPath) return ""
+          if (/^(https?:)?\/\//i.test(rawPath) || rawPath.startsWith("/")) return rawPath
+          return rawPath.startsWith("assets/") ? "/" + rawPath : "/" + rawPath.replace(/^\.?\//, "")
+        }
+
+        function transformQuartzMarkdown(source) {
+          if (!source) return ""
+
+          return source
+            .replace(/%%[\s\S]*?%%/g, "")
+            .replace(
+              /!\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g,
+              function (_match, target, anchor, alt) {
+                var href = normalizeAssetPath(String(target || "").trim()) + (anchor || "")
+                var text = String(alt || target || "").trim()
+                return "![" + text + "](" + href + ")"
+              },
+            )
+            .replace(
+              /\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g,
+              function (_match, target, anchor, text) {
+                var cleanTarget = String(target || "")
+                  .trim()
+                  .replace(/\.md$/i, "")
+                var href = "/" + cleanTarget + (anchor || "")
+                var label = String(text || cleanTarget).trim()
+                return "[" + label + "](" + href + ")"
+              },
+            )
+        }
+
+        function createPreviewComponent() {
+          var createClass = window.createClass || (window.DecapCms && window.DecapCms.createClass)
+          var h = window.h || (window.DecapCms && window.DecapCms.h)
+          if (!createClass || !h || !window.marked) return null
+
+          return createClass({
+            render: function () {
+              var entry = this.props.entry
+              var title = entry.getIn(["data", "title"]) || "Untitled"
+              var description = entry.getIn(["data", "description"]) || ""
+              var date = entry.getIn(["data", "date"]) || ""
+              var tags = entry.getIn(["data", "tags"])
+              var body = entry.getIn(["data", "body"]) || ""
+              var renderedBody = window.marked.parse(transformQuartzMarkdown(String(body)))
+              var tagItems = tags && typeof tags.toArray === "function" ? tags.toArray() : []
+
+              return h("article", { className: "cms-preview-shell" }, [
+                h("header", { className: "cms-preview-header" }, [
+                  h("h1", { key: "title" }, title),
+                  description
+                    ? h(
+                        "p",
+                        { key: "description", className: "cms-preview-description" },
+                        description,
+                      )
+                    : null,
+                  h("div", { key: "meta", className: "cms-preview-meta" }, [
+                    date ? h("span", { key: "date" }, date) : null,
+                    tagItems.length
+                      ? h(
+                          "ul",
+                          { key: "tags", className: "cms-preview-tags" },
+                          tagItems.map(function (tag, index) {
+                            return h("li", { key: index }, String(tag))
+                          }),
+                        )
+                      : null,
+                  ]),
+                ]),
+                h("section", {
+                  className: "cms-preview-body",
+                  dangerouslySetInnerHTML: { __html: renderedBody },
+                }),
+              ])
+            },
+          })
+        }
+
+        if (CMS.registerEventListener) {
+          CMS.registerEventListener({
+            name: "preSave",
+            handler: function (event) {
+              var entry = event.entry
+              var data = entry.get("data")
+              var now = new Date().toISOString()
+              var created = data.get("created") || data.get("date") || now
+              var revision = Number(data.get("revision") || 0) + 1
+
+              return data.set("created", created).set("updated", now).set("revision", revision)
+            },
+          })
+        }
+
+        window.__CMS_MODE__ = isLocalhost ? "local" : "github"
+        window.__CMS_CONFIG__ = config
+
+        if (CMS.registerPreviewTemplate) {
+          var pagePreview = createPreviewComponent()
+          if (pagePreview) {
+            CMS.registerPreviewTemplate("pages", pagePreview)
+          }
+        }
+
+        var init =
+          window.initCMS || (window.CMS && window.CMS.init && window.CMS.init.bind(window.CMS))
+        init({ config })
+
+        if (CMS.registerPreviewStyle) {
+          CMS.registerPreviewStyle("/index.css")
+        }
+
+        var loading = document.getElementById("loading")
+        if (loading) {
+          setTimeout(function () {
+            loading.style.display = "none"
+          }, 600)
+        }
+      })()
+    </script>
+  </body>
 </html>

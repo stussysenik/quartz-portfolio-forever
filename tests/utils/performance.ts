@@ -17,11 +17,11 @@ export async function measurePerformanceMetrics(page: Page): Promise<Performance
     const perf = performance
     const nav = perf.getEntriesByType("navigation")[0] as PerformanceNavigationTiming
     const paint = perf.getEntriesByType("paint")
-    
+
     const fcpEntry = paint.find((p) => p.name === "first-contentful-paint")
     const lcpEntries = (perf as any).getEntriesByType?.("largest-contentful-paint") || []
     const lcpEntry = lcpEntries[lcpEntries.length - 1]
-    
+
     return {
       fcp: fcpEntry?.startTime || null,
       lcp: lcpEntry?.startTime || null,
@@ -35,7 +35,7 @@ export async function measurePerformanceMetrics(page: Page): Promise<Performance
     return new Promise<any>((resolve) => {
       let cls = 0
       let inp = 0
-      let fid = null
+      let fid: number | null = null
 
       const observer = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {

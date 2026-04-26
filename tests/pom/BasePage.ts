@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test"
+import { Page } from "@playwright/test"
 
 export class BasePage {
   readonly page: Page
@@ -21,7 +21,7 @@ export class BasePage {
   }
 
   async getText(selector: string): Promise<string> {
-    return this.page.locator(selector).textContent() || ""
+    return (await this.page.locator(selector).textContent()) || ""
   }
 
   async waitForElement(selector: string, timeout = 5000) {
