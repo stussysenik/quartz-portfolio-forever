@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial photo placeholder two</title>
+  <desc id="desc">Warm editorial placeholder with layered blocks and a contact sheet style label.</desc>
+  <rect width="1200" height="1500" fill="#f2eadf" />
+  <rect x="70" y="70" width="1060" height="1360" fill="#f8f4ef" stroke="#111" stroke-width="6" />
+  <rect x="160" y="170" width="880" height="960" fill="#beb4a7" />
+  <rect x="230" y="250" width="740" height="800" fill="#232323" />
+  <rect x="260" y="280" width="680" height="240" fill="#2cff05" opacity="0.18" />
+  <rect x="260" y="560" width="680" height="440" fill="#efe7da" opacity="0.95" />
+  <text x="252" y="1225" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="128" font-weight="700" letter-spacing="10">PHOTO</text>
+  <text x="258" y="1320" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="40" letter-spacing="9">CONTACT SHEET 02</text>
+</svg>

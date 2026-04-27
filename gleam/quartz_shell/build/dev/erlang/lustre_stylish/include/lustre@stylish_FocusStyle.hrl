@@ -1,0 +1,1 @@
+-record(focus_style, {style :: lustre@stylish@internal@model:focus_style()}).

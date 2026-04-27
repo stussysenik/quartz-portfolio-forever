@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial video placeholder poster</title>
+  <desc id="desc">Video poster with bold play button and typography for a motion sample.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171717" />
+      <stop offset="100%" stop-color="#2c2c2c" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <rect x="70" y="70" width="1460" height="760" fill="none" stroke="#2cff05" stroke-width="8" rx="24" />
+  <circle cx="810" cy="450" r="126" fill="#2cff05" opacity="0.92" />
+  <path d="M770 374L894 450L770 526Z" fill="#111214" />
+  <text x="120" y="760" fill="#f4eee6" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="700" letter-spacing="10">VIDEO</text>
+  <text x="125" y="828" fill="#a8a8a8" font-family="Arial, Helvetica, sans-serif" font-size="38" letter-spacing="8">EDITORIAL MOTION SAMPLE</text>
+</svg>

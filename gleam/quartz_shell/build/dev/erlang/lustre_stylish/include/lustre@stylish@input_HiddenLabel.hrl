@@ -1,0 +1,1 @@
+-record(hidden_label, {text :: binary()}).

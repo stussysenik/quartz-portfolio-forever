@@ -101,8 +101,22 @@ async function _navigate(url: URL, isBack: boolean = false) {
   announcer.dataset.persist = ""
   html.body.appendChild(announcer)
 
+  // Trigger re-animation
+  document.body.setAttribute("data-spa-nav", "true")
+  setTimeout(() => document.body.removeAttribute("data-spa-nav"), 500)
+
   // morph body
   await micromorph(document.body, html.body)
+
+  // Complete loading bar
+  const loadingBar = document.querySelector(".navigation-progress") as HTMLElement
+  if (loadingBar) {
+    loadingBar.style.width = "100%"
+    setTimeout(() => {
+      loadingBar.style.opacity = "0"
+      setTimeout(() => loadingBar.remove(), 200)
+    }, 100)
+  }
 
   // scroll into place and add history
   if (!isBack) {

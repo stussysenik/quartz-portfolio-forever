@@ -1,0 +1,1 @@
+-record(property, {name :: binary(), value :: binary()}).

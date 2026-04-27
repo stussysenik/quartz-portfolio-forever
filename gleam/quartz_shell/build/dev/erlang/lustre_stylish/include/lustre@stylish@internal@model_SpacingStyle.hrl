@@ -1,0 +1,1 @@
+-record(spacing_style, {class :: binary(), x :: integer(), y :: integer()}).

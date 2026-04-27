@@ -24,6 +24,8 @@ import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import TemporalExplorer from "./TemporalExplorer"
+import LustreShell from "./LustreShell"
+import PortfolioNav from "./PortfolioNav"
 
 export {
   ArticleTitle,
@@ -52,4 +54,6 @@ export {
   Flex,
   ConditionalRender,
   TemporalExplorer,
+  LustreShell,
+  PortfolioNav,
 }

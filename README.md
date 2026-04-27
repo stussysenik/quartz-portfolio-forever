@@ -4,7 +4,7 @@
 >
 > A living proof surface. Not a portfolio — a working prototype you can verify.
 
-**Live Site:** *(Deploy via Vercel — see [Deployment](#deployment))*
+**Live Site:** _(Deploy via Vercel — see [Deployment](#deployment))_
 
 ---
 
@@ -35,7 +35,7 @@
 
 This is not a template. It is a custom operating system for proving capability.
 
-Most portfolios show *pictures* of work. This portfolio shows *the work itself* — live URLs, real interactions, real code. Every surface is evidence:
+Most portfolios show _pictures_ of work. This portfolio shows _the work itself_ — live URLs, real interactions, real code. Every surface is evidence:
 
 - **`/works`** — 12+ shipped projects with live links
 - **`/cv`** — Role history with outcomes, not responsibilities
@@ -52,6 +52,7 @@ The site is built on [Quartz v4](https://quartz.jzhao.xyz), a fast, batteries-in
 Quartz reads Markdown files from `content/`, processes them through a plugin-based pipeline, and emits a static website to `public/`.
 
 **Build Pipeline:**
+
 1. **Transpile** — `esbuild` bundles the build config
 2. **Parse** — Discovers all Markdown files in `content/`
 3. **Transform** — Runs through plugins (frontmatter, syntax highlighting, wikilinks, LaTeX, Mermaid diagrams)
@@ -59,6 +60,7 @@ Quartz reads Markdown files from `content/`, processes them through a plugin-bas
 5. **Emit** — Writes HTML, RSS, sitemap, static assets, and OG images to `public/`
 
 **Hot Reload (dev mode):**
+
 - HTTP server hosts `public/`
 - WebSocket server pushes refresh notifications
 - File watchers auto-rebuild on changes to `.md`, `.ts`, `.tsx`, `.scss`
@@ -69,11 +71,11 @@ Quartz reads Markdown files from `content/`, processes them through a plugin-bas
 
 ### Prerequisites
 
-| Tool | Version |
-|------|---------|
-| Node.js | >= 22 |
-| npm | >= 10.9.2 |
-| *(or)* bun | latest |
+| Tool       | Version   |
+| ---------- | --------- |
+| Node.js    | >= 22     |
+| npm        | >= 10.9.2 |
+| _(or)_ bun | latest    |
 
 > `.npmrc` enforces `engine-strict=true`. Incompatible versions will fail to install.
 
@@ -98,6 +100,7 @@ bun run dev
 ```
 
 **Dev server features:**
+
 - Live reload on file changes
 - SPA-style client-side navigation
 - Full-text search and graph view
@@ -153,6 +156,7 @@ description: Short description for SEO/OG tags
 # Heading
 
 Your content here. Supports:
+
 - **Obsidian wikilinks**: `[[cv]]`, `[[works#project-name]]`
 - **Mermaid diagrams**: code blocks with `mermaid` language
 - **LaTeX math**: `$inline$` and `$$block$$`
@@ -162,16 +166,20 @@ Your content here. Supports:
 
 To add a new page, create a new `.md` file in `content/`. Quartz will automatically pick it up on the next build.
 
+For a faster boilerplate flow, run `npm run new -- "Page Title"` or `npm run new -- "Page Title" --template=rich`.
+
 ### Media & Assets
 
 Images, videos, PDFs, and any other non-Markdown files placed in `content/` are copied to `public/` during the build. They keep their relative folder paths.
 
 **Recommended workflow:**
+
 - Create a `content/assets/` folder for images and videos
 - Reference them in Markdown: `![alt text](/assets/photo.png)`
 - Or use Obsidian-style embeds: `![[assets/photo.png]]`
 
 **Supported rich content:**
+
 - **Images**: PNG, JPG, GIF, SVG, WebP
 - **Videos**: MP4, WebM (use HTML `<video>` tag for controls)
 - **Math**: `$inline$` and `$$block$$` via KaTeX
@@ -271,6 +279,7 @@ vercel env add CLOUDINARY_API_SECRET production
 > `CLOUDINARY_API_KEY` is already set. The secret stays server-side; only the cloud name and key are exposed to the Decap client.
 
 **How it works:**
+
 - `/api/cloudinary-config` reads `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` from env vars and serves them to the Decap admin panel
 - The Decap media library widget opens Cloudinary's UI for drag-and-drop uploads
 - Uploaded images are stored on Cloudinary's CDN and referenced in Markdown as full URLs
@@ -280,13 +289,13 @@ vercel env add CLOUDINARY_API_SECRET production
 
 ### Comparison: Obsidian vs Decap
 
-| Task | Best Tool | Why |
-|------|-----------|-----|
-| Drafting long-form content, math, diagrams | **Obsidian Desktop** | Live preview, wikilinks, drag-and-drop media |
-| Quick typo fix on phone | **Decap** (`/admin`) | Works in any browser, no install |
-| Adding images/videos | **Obsidian Desktop** | Drag-and-drop, auto-renames, folder management |
-| Emergency publish on the go | **Decap** (`/admin`) | Native mobile browser support |
-| Full graph/backlink view while writing | **Obsidian** | Native graph UI, backlinks pane |
+| Task                                       | Best Tool            | Why                                            |
+| ------------------------------------------ | -------------------- | ---------------------------------------------- |
+| Drafting long-form content, math, diagrams | **Obsidian Desktop** | Live preview, wikilinks, drag-and-drop media   |
+| Quick typo fix on phone                    | **Decap** (`/admin`) | Works in any browser, no install               |
+| Adding images/videos                       | **Obsidian Desktop** | Drag-and-drop, auto-renames, folder management |
+| Emergency publish on the go                | **Decap** (`/admin`) | Native mobile browser support                  |
+| Full graph/backlink view while writing     | **Obsidian**         | Native graph UI, backlinks pane                |
 
 Many users keep both workflows: Obsidian for deep authoring, Decap for quick edits.
 
@@ -294,12 +303,13 @@ Many users keep both workflows: Obsidian for deep authoring, Decap for quick edi
 
 ## Configuration
 
-| File | Purpose |
-|------|---------|
+| File               | Purpose                                                          |
+| ------------------ | ---------------------------------------------------------------- |
 | `quartz.config.ts` | Site metadata, theme (colors, fonts), analytics, plugin pipeline |
-| `quartz.layout.ts` | Which UI components appear on pages and where |
+| `quartz.layout.ts` | Which UI components appear on pages and where                    |
 
 **Key config fields in `quartz.config.ts`:**
+
 - `pageTitle` — Site title
 - `baseUrl` — Domain for absolute URLs (`quartz-portfolio-forever.vercel.app`)
 - `theme.colors` — Light/dark mode color palette
@@ -327,6 +337,7 @@ vercel --prod
 ```
 
 **Build settings (already configured in `vercel.json`):**
+
 - Build command: `npm run build`
 - Output directory: `public`
 
@@ -345,33 +356,33 @@ vercel --prod
 
 ## Scripts Reference
 
-| Script | Command | Description |
-|--------|---------|-------------|
-| `dev` | `./quartz/bootstrap-cli.mjs build --serve` | Build and serve with live reload |
-| `build` | `./quartz/bootstrap-cli.mjs build` | One-time production build |
-| `docs` | `./quartz/bootstrap-cli.mjs build --serve -d docs` | Build docs folder |
-| `check` | `tsc --noEmit && npx prettier . --check` | Type check and format check |
-| `format` | `npx prettier . --write` | Auto-format code |
-| `test` | `tsx --test` | Run tests |
+| Script   | Command                                            | Description                      |
+| -------- | -------------------------------------------------- | -------------------------------- |
+| `dev`    | `./quartz/bootstrap-cli.mjs build --serve`         | Build and serve with live reload |
+| `build`  | `./quartz/bootstrap-cli.mjs build`                 | One-time production build        |
+| `docs`   | `./quartz/bootstrap-cli.mjs build --serve -d docs` | Build docs folder                |
+| `check`  | `tsc --noEmit && npx prettier . --check`           | Type check and format check      |
+| `format` | `npx prettier . --write`                           | Auto-format code                 |
+| `test`   | `tsx --test`                                       | Run tests                        |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Quartz v4 (custom SSG) |
-| Language | TypeScript |
-| Styling | SCSS + CSS variables |
-| Components | Preact |
-| Bundler | esbuild |
-| Search | Flexsearch |
-| Diagrams | Mermaid (client-rendered) |
-| Math | KaTeX |
-| CMS | Decap CMS (GitHub backend) |
-| Auth | GitHub OAuth (custom Vercel proxy) |
-| Package Mgr | npm / bun |
+| Layer       | Technology                         |
+| ----------- | ---------------------------------- |
+| Framework   | Quartz v4 (custom SSG)             |
+| Language    | TypeScript                         |
+| Styling     | SCSS + CSS variables               |
+| Components  | Preact                             |
+| Bundler     | esbuild                            |
+| Search      | Flexsearch                         |
+| Diagrams    | Mermaid (client-rendered)          |
+| Math        | KaTeX                              |
+| CMS         | Decap CMS (GitHub backend)         |
+| Auth        | GitHub OAuth (custom Vercel proxy) |
+| Package Mgr | npm / bun                          |
 
 ---
 
-*Built with [Quartz v4](https://quartz.jzhao.xyz). Designed as proof, not theater.*
+_Built with [Quartz v4](https://quartz.jzhao.xyz). Designed as proof, not theater._

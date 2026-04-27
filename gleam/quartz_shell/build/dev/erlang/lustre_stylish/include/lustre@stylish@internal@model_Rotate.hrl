@@ -1,0 +1,1 @@
+-record(rotate, {origin :: {float(), float(), float()}, angle :: float()}).

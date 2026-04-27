@@ -15,8 +15,9 @@ export class AdminPage extends BasePage {
   }
 
   async gotoAdmin() {
-    await this.goto("/static/admin/index.html")
-    await this.page.waitForLoadState("networkidle")
+    await this.page.goto("/static/admin/")
+    await this.page.waitForLoadState("domcontentloaded")
+    await expect(this.page.locator("body")).toBeVisible()
   }
 
   async waitForCollections() {
@@ -67,6 +68,11 @@ export class AdminPage extends BasePage {
     await this.page.getByRole("link", { name: /new page/i }).click()
   }
 
+  async searchCollection(query: string) {
+    await this.page.getByRole("textbox", { name: /search all/i }).fill(query)
+    await this.page.waitForTimeout(300)
+  }
+
   private titleField() {
     return this.page.getByRole("textbox", { name: /^title$/i }).first()
   }
@@ -102,6 +108,15 @@ export class AdminPage extends BasePage {
     }
   }
 
+  async setDraftState(enabled: boolean) {
+    const draftSwitch = this.page.getByRole("switch", { name: /^draft/i })
+    const isChecked = (await draftSwitch.getAttribute("aria-checked")) === "true"
+
+    if (isChecked !== enabled) {
+      await draftSwitch.click()
+    }
+  }
+
   async publishEntry() {
     await this.page.getByRole("button", { name: /published|publish/i }).click()
     await this.page
@@ -115,6 +130,12 @@ export class AdminPage extends BasePage {
     await this.gotoAdmin()
     await this.waitForCollections()
     await this.page.getByRole("link", { name: title }).click()
+  }
+
+  async filterByState(label: "Published" | "Drafts") {
+    await this.page.getByRole("button", { name: /filter by/i }).click()
+    await this.page.getByRole("menuitem", { name: label }).click()
+    await this.page.waitForTimeout(300)
   }
 
   async deleteCurrentEntry() {

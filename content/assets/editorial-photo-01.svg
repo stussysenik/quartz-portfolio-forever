@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial photo placeholder one</title>
+  <desc id="desc">Monochrome editorial placeholder with bold typography and a green accent stripe.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f1ea" />
+      <stop offset="100%" stop-color="#ddd5ca" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)" />
+  <rect x="90" y="90" width="1020" height="1320" fill="#171717" rx="36" />
+  <rect x="160" y="190" width="130" height="940" fill="#2cff05" opacity="0.75" />
+  <circle cx="760" cy="620" r="260" fill="#f5f1ea" opacity="0.92" />
+  <text x="360" y="1180" fill="#f5f1ea" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" letter-spacing="10">PHOTO</text>
+  <text x="364" y="1290" fill="#8f8f8f" font-family="Arial, Helvetica, sans-serif" font-size="42" letter-spacing="8">EDITORIAL STILL 01</text>
+</svg>

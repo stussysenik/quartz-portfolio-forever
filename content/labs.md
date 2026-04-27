@@ -1,9 +1,9 @@
 ---
 title: Labs — WebGPU, WASM & Computer Vision Experiments
 description: Sandboxed experiments in GPU compute, fluid dynamics, fractal mathematics, and real-time graphics.
+cssclasses:
+  - portfolio-page
 ---
-
-# Labs
 
 > Sandboxed WebGPU/WASM experiments. Real-time compute shaders, physics simulations, and computer vision prototypes.
 
@@ -12,6 +12,7 @@ description: Sandboxed experiments in GPU compute, fluid dynamics, fractal mathe
 ## Stable
 
 ### WGSL Raymarcher
+
 **Status:** Stable · Memory Budget: 128MB
 
 Real-time raymarched 3D scene entirely in WebGPU compute shaders. Includes SDF primitives, soft shadows, and ambient occlusion.
@@ -23,6 +24,7 @@ Real-time raymarched 3D scene entirely in WebGPU compute shaders. Includes SDF p
 ---
 
 ### GPU Particle System
+
 **Status:** Stable · Memory Budget: 256MB
 
 100,000+ particles with physics simulation running entirely on GPU compute. Includes attractor fields and collision detection.
@@ -34,6 +36,7 @@ Real-time raymarched 3D scene entirely in WebGPU compute shaders. Includes SDF p
 ---
 
 ### Audio Worklet Visualizer
+
 **Status:** Stable · Memory Budget: 64MB
 
 Real-time FFT analysis using Audio Worklet with GPU-accelerated visualization. Feed it any audio source.
@@ -47,6 +50,7 @@ Real-time FFT analysis using Audio Worklet with GPU-accelerated visualization. F
 ## Beta
 
 ### WASM Fluid Simulation
+
 **Status:** Beta · Memory Budget: 384MB
 
 Navier-Stokes fluid dynamics solver compiled from Rust to WebAssembly. Rendered with WebGL2 for maximum compatibility.
@@ -60,6 +64,7 @@ Navier-Stokes fluid dynamics solver compiled from Rust to WebAssembly. Rendered 
 ## Experimental
 
 ### Mandelbrot Zoom
+
 **Status:** Experimental · Memory Budget: 512MB
 
 Infinite zoom into the Mandelbrot set with arbitrary precision arithmetic. Switch between GPU and CPU renderers.
@@ -73,6 +78,7 @@ Infinite zoom into the Mandelbrot set with arbitrary precision arithmetic. Switc
 ## Archived
 
 ### ASCII 3D Renderer
+
 **Status:** Archived · Memory Budget: 32MB
 
 Classic 3D objects rendered as ASCII art. Uses WebGL for actual rendering, then converts to text output.
@@ -98,13 +104,13 @@ pie
 
 ## Feature Requirements
 
-| Feature | Experiments Using It |
-|---------|---------------------|
-| WebGPU | 3 |
-| WebGL2 | 3 |
-| WASM | 1 |
-| Shared Array Buffer | 1 |
-| Audio Worklet | 1 |
+| Feature             | Experiments Using It |
+| ------------------- | -------------------- |
+| WebGPU              | 3                    |
+| WebGL2              | 3                    |
+| WASM                | 1                    |
+| Shared Array Buffer | 1                    |
+| Audio Worklet       | 1                    |
 
 ---
 

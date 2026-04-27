@@ -26,6 +26,7 @@ export default (() => {
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
+    const lustreShellPath = joinSegments(baseDir, "static/lustre/quartz_shell.js")
 
     // Url of current page
     const socialUrl =
@@ -85,6 +86,7 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
+        <script src={lustreShellPath} type="module" data-persist></script>
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

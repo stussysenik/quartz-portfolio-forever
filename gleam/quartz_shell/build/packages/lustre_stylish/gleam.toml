@@ -1,0 +1,18 @@
+name = "lustre_stylish"
+version = "1.0.0"
+description = "Port of Elm-UI to Gleam/Lustre"
+licenses = ["MIT"]
+repository =  { type = "github", user = "mc706", repo = "lustre_stylish" }
+target = "javascript"
+internal_modules = [
+    "lustre/stylish/internal",
+    "lustre/stylish/internal/*",
+]
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+lustre = ">= 5.5.2 and < 6.0.0"
+
+[dev-dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
+lustre_dev_tools = ">= 2.3.4 and < 3.0.0"

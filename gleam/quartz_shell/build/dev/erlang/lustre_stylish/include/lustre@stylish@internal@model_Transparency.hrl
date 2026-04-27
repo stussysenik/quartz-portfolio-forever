@@ -1,0 +1,1 @@
+-record(transparency, {class :: binary(), opacity :: float()}).

@@ -1,3 +1,413 @@
-@use "./base.scss";
+@use "./variables.scss" as *;
 
-// put your custom CSS here!
+:root {
+  --border-strong: color-mix(in srgb, var(--dark) 76%, transparent);
+  --border-muted: color-mix(in srgb, var(--dark) 12%, var(--lightgray) 88%);
+  --surface: color-mix(in srgb, var(--light) 97%, var(--dark) 3%);
+  --surface-strong: color-mix(in srgb, var(--light) 93%, var(--dark) 7%);
+  --surface-muted: color-mix(in srgb, var(--light) 98%, var(--dark) 2%);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--dark) 14%, transparent);
+}
+
+body {
+  background: var(--light);
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select,
+summary,
+a {
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+a {
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+
+  &:hover {
+    color: var(--dark);
+    background: var(--highlight);
+  }
+
+  &.internal {
+    background: transparent;
+    border-radius: 0;
+  }
+}
+
+.page-header {
+  padding-bottom: $space-s;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.page {
+  padding: 0 $space-m $space-xl;
+}
+
+.page-title {
+  font-size: clamp(1.4rem, 1.8vw + 1rem, 1.9rem);
+  letter-spacing: -0.04em;
+}
+
+.article-title,
+article h1,
+article h2,
+article h3 {
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+article {
+  p,
+  li {
+    font-size: clamp(1rem, 0.35vw + 0.94rem, 1.08rem);
+    line-height: 1.7;
+  }
+}
+
+.page > #quartz-body .sidebar {
+  gap: $space-s;
+}
+
+.page > #quartz-body .sidebar.left {
+  padding-right: $space-s;
+}
+
+.page > #quartz-body .sidebar.right {
+  padding-left: $space-s;
+}
+
+.page > #quartz-body:has(.sidebar.right:empty) {
+  @media all and ($desktop) {
+    grid-template-columns: #{$sidePanelWidth} minmax(0, 1fr);
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+  }
+
+  @media all and ($tablet) {
+    grid-template-columns: #{$sidePanelWidth} minmax(0, 1fr);
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+  }
+
+  .sidebar.right {
+    display: none;
+  }
+}
+
+.search-button,
+.darkmode,
+.readermode,
+.portfolio-nav,
+.explorer,
+.graph,
+.backlinks,
+.toc,
+.temporal-explorer,
+.table-container,
+pre,
+blockquote,
+footer {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.search-button,
+.darkmode,
+.readermode {
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--surface-muted) !important;
+}
+
+.search .search-button {
+  padding-right: 0.9rem;
+}
+
+.darkmode,
+.readermode {
+  background: var(--surface-muted) !important;
+}
+
+.portfolio-nav,
+.explorer,
+.graph,
+.backlinks,
+.toc,
+.temporal-explorer {
+  padding: $space-s;
+  border: 1px solid var(--border-muted);
+  background: var(--surface);
+}
+
+.portfolio-nav {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.portfolio-nav-header {
+  display: grid;
+  gap: 0.2rem;
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.portfolio-nav-kicker {
+  color: var(--gray);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.portfolio-nav ul {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portfolio-nav li {
+  margin: 0;
+}
+
+.portfolio-nav a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  background: transparent;
+}
+
+.portfolio-nav a:hover,
+.portfolio-nav a[aria-current="page"] {
+  border-color: var(--border-muted);
+  background: var(--surface-strong);
+}
+
+.portfolio-nav-label {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 0.95rem;
+}
+
+.portfolio-nav-description {
+  color: var(--gray);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.explorer .title-button,
+.graph h3,
+.backlinks h3,
+.toc summary,
+.temporal-explorer h2 {
+  letter-spacing: -0.03em;
+}
+
+.table-container,
+pre {
+  border: 1px solid var(--border-strong);
+}
+
+blockquote {
+  border-left: 1px solid var(--dark);
+  padding-left: 0.85rem;
+  background: transparent;
+}
+
+th {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+tr {
+  border-bottom-color: var(--border-muted);
+}
+
+footer {
+  padding-top: $space-s;
+  border-top: 1px solid var(--border-strong);
+}
+
+footer p {
+  margin-bottom: 0.35rem;
+}
+
+article.portfolio-page {
+  max-width: min(100%, 46rem);
+}
+
+article.portfolio-page > :first-child {
+  margin-top: 0;
+}
+
+article.portfolio-page > h2 {
+  margin-top: $space-xl;
+  padding-top: $space-s;
+  border-top: 1px solid var(--border-strong);
+  font-size: clamp(1.1rem, 0.4vw + 1rem, 1.3rem);
+  letter-spacing: -0.03em;
+}
+
+article.portfolio-page > h3 {
+  margin-top: $space-l;
+  padding-top: $space-xs;
+  border-top: 1px solid var(--border-muted);
+  font-size: 1.02rem;
+}
+
+article.portfolio-page > p,
+article.portfolio-page > ul,
+article.portfolio-page > ol,
+article.portfolio-page > blockquote,
+article.portfolio-page > .signal-grid,
+article.portfolio-page > .stat-grid,
+article.portfolio-page > .portfolio-intro,
+article.portfolio-page > .portfolio-action-row {
+  max-width: 44rem;
+}
+
+.portfolio-intro {
+  display: grid;
+  gap: $space-s;
+  margin-bottom: $space-l;
+}
+
+.portfolio-intro p {
+  margin: 0;
+}
+
+.portfolio-intro .eyebrow {
+  color: var(--gray);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portfolio-intro .lede {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: clamp(1.4rem, 1vw + 1.1rem, 2rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.portfolio-intro .support {
+  color: var(--darkgray);
+  font-size: 1rem;
+  max-width: 42rem;
+}
+
+.portfolio-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: $space-l;
+}
+
+.portfolio-action-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--dark);
+  text-decoration: none;
+}
+
+.portfolio-action-row a:hover {
+  background: var(--surface-strong);
+}
+
+.signal-grid,
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-s;
+
+  @media all and ($mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.signal-card,
+.stat-card {
+  padding: $space-s;
+  border: 1px solid var(--border-muted);
+  background: var(--surface);
+}
+
+.signal-card {
+  display: grid;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+.signal-card h3,
+.stat-card h3,
+.stat-card p,
+.signal-card p {
+  margin: 0;
+}
+
+.signal-card h3,
+.stat-card h3 {
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.signal-card p,
+.stat-card p {
+  color: var(--darkgray);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.stat-card .stat-value {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.works-page .media-editorial-card {
+  border-color: var(--border-muted);
+  background: var(--surface);
+}
+
+.works-page .media-editorial-meta,
+.works-page .media-editorial-type,
+.works-page .media-editorial-format {
+  letter-spacing: 0.08em;
+}
+
+.works-page > h2,
+.cv-page > h2 {
+  margin-bottom: $space-s;
+}
+
+.works-page > h3,
+.cv-page > h3 {
+  display: grid;
+  gap: 0.25rem;
+}

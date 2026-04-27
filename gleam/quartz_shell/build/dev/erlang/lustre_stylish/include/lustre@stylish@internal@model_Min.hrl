@@ -1,0 +1,1 @@
+-record(min, {min :: integer(), length :: lustre@stylish@internal@model:length()}).

@@ -357,7 +357,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     autoStart: false,
     autoDensity: true,
     backgroundAlpha: 0,
-    preference: "webgpu",
+    // The graph is 2D; prefer WebGL to avoid Pixi's noisy WebGPU adapter probe on localhost.
+    preference: "webgl",
     resolution: window.devicePixelRatio,
     eventMode: "static",
   })

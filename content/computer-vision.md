@@ -1,9 +1,9 @@
 ---
 title: Computer Vision — Research & Applications
 description: Deep-dive into computer vision work spanning AR filters, camera monitoring systems, edge AI, and real-time graphics pipelines.
+cssclasses:
+  - portfolio-page
 ---
-
-# Computer Vision
 
 > From camera monitoring hardware to AR face filters to WebGPU compute shaders — a trajectory through visual computing.
 
@@ -20,6 +20,7 @@ At [Cooper Union](cv.md#education), I dropped out junior year to focus on **deep
 ## Applications
 
 ### AR Face Filters
+
 Real-time facial landmark detection and WebGL compositing for interactive experiences.
 
 - [Spinning Wheel AR Face Filter Lottery](works.md#spinning-wheel-ar-face-filter-lottery) — Gamified lottery using facial tracking
@@ -30,6 +31,7 @@ Real-time facial landmark detection and WebGL compositing for interactive experi
 ---
 
 ### Camera Monitoring & Edge AI
+
 B2B AI/ML camera monitoring systems and chip technology — my entry point into the field.
 
 - [Dahua Technology](cv.md#dahua-technology) — Technical translation for 100+ attendees at AI/ML surveillance tech event
@@ -38,6 +40,7 @@ B2B AI/ML camera monitoring systems and chip technology — my entry point into 
 ---
 
 ### Physics Visualization
+
 Making abstract phenomena tangible through real-time graphics.
 
 - [PH-213 — Electricity & Magnetism Viz](works.md#ph-213-electricity-current-and-magnetism-concepts-viz) — Interactive electromagnetic field simulation
@@ -50,11 +53,11 @@ Making abstract phenomena tangible through real-time graphics.
 
 ### GPU Compute for Vision
 
-| Experiment | Description | Status |
-|-----------|-------------|--------|
-| [WGSL Raymarcher](labs.md#wgsl-raymarcher) | SDF-based scene rendering in compute shaders | Stable |
-| [GPU Particle System](labs.md#gpu-particle-system) | 100K+ particles with physics on GPU | Stable |
-| [Mandelbrot Zoom](labs.md#mandelbrot-zoom) | Arbitrary precision fractal exploration | Experimental |
+| Experiment                                         | Description                                  | Status       |
+| -------------------------------------------------- | -------------------------------------------- | ------------ |
+| [WGSL Raymarcher](labs.md#wgsl-raymarcher)         | SDF-based scene rendering in compute shaders | Stable       |
+| [GPU Particle System](labs.md#gpu-particle-system) | 100K+ particles with physics on GPU          | Stable       |
+| [Mandelbrot Zoom](labs.md#mandelbrot-zoom)         | Arbitrary precision fractal exploration      | Experimental |
 
 ---
 
@@ -76,14 +79,14 @@ Making abstract phenomena tangible through real-time graphics.
 
 ## Skills in this Domain
 
-| Skill | Level | Context |
-|-------|-------|---------|
-| WebGL/Three.js | Expert | AR filters, physics viz, particle systems |
-| WebGPU Compute | Advanced | Raymarching, GPU physics, fractals |
-| ARKit/Face Tracking | Proficient | Face filters, real-time compositing |
-| Edge AI Deployment | Familiar | Camera monitoring, chip acceleration |
-| Deep Learning (Self-taught) | Intermediate | CV fundamentals, model architecture |
-| WASM/Rust | Intermediate | Fluid simulation, performance-critical code |
+| Skill                       | Level        | Context                                     |
+| --------------------------- | ------------ | ------------------------------------------- |
+| WebGL/Three.js              | Expert       | AR filters, physics viz, particle systems   |
+| WebGPU Compute              | Advanced     | Raymarching, GPU physics, fractals          |
+| ARKit/Face Tracking         | Proficient   | Face filters, real-time compositing         |
+| Edge AI Deployment          | Familiar     | Camera monitoring, chip acceleration        |
+| Deep Learning (Self-taught) | Intermediate | CV fundamentals, model architecture         |
+| WASM/Rust                   | Intermediate | Fluid simulation, performance-critical code |
 
 ---
 

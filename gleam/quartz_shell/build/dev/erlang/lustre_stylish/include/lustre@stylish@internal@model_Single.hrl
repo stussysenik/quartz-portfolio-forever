@@ -1,0 +1,1 @@
+-record(single, {class :: binary(), property :: binary(), value :: binary()}).

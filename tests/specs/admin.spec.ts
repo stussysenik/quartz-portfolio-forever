@@ -2,6 +2,7 @@ import fs from "fs/promises"
 import path from "path"
 import { test, expect } from "@playwright/test"
 import { AdminPage } from "../pom/AdminPage"
+import { SitePage } from "../pom/SitePage"
 import { buildSite } from "../utils/server"
 
 test.describe("Decap CMS Admin Panel", () => {
@@ -9,13 +10,17 @@ test.describe("Decap CMS Admin Panel", () => {
   const cmsProxyUrl = "http://127.0.0.1:8781/api/v1"
   const tempSlug = "cms-playwright-crud"
   const tempFile = path.join(process.cwd(), "content", `${tempSlug}.md`)
+  const draftJourneySlug = "cms-draft-journey"
+  const draftJourneyFile = path.join(process.cwd(), "content", `${draftJourneySlug}.md`)
 
   test.beforeEach(async () => {
     await fs.rm(tempFile, { force: true })
+    await fs.rm(draftJourneyFile, { force: true })
   })
 
   test.afterEach(async () => {
     await fs.rm(tempFile, { force: true })
+    await fs.rm(draftJourneyFile, { force: true })
   })
 
   test("admin page loads Decap CMS script", async ({ page }) => {
@@ -181,5 +186,69 @@ test.describe("Decap CMS Admin Panel", () => {
     await deletedPublicPage.goto(`${adminOrigin}/${tempSlug}.html`)
     await expect(deletedPublicPage).toHaveTitle(/Not Found|Error response|404/i)
     await deletedPublicPage.close()
+  })
+
+  test("draft entries stay hidden until published, then appear in admin filters and explorer navigation", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Draft and explorer verification runs against the desktop editor")
+
+    const admin = new AdminPage(page)
+    const publicPage = await page.context().newPage()
+    const publicSite = new SitePage(publicPage)
+    const title = "CMS Draft Journey"
+
+    await admin.openNewPage()
+    await admin.fillPageEntry({
+      title,
+      description: "Verifies the draft-to-published user journey.",
+      body: "This entry starts as a draft.",
+    })
+    await admin.setDraftState(true)
+    await admin.publishEntry()
+
+    const draftFile = await fs.readFile(draftJourneyFile, "utf8")
+    expect(draftFile).toContain("draft: true")
+
+    await admin.gotoAdmin()
+    await admin.searchCollection(title)
+    await expect(page.getByRole("link", { name: title, exact: true })).toBeVisible()
+
+    await admin.gotoAdmin()
+    await admin.filterByState("Drafts")
+    await expect(page.getByRole("link", { name: title, exact: true })).toBeVisible()
+
+    await buildSite()
+    await publicSite.navigateTo(draftJourneySlug)
+    await expect(publicPage).toHaveTitle(/Not Found|Error response|404/i)
+
+    await publicSite.navigateTo("")
+    await publicSite.expectExplorerLinkMissing(title)
+
+    await admin.openEntry(title)
+    await admin.setDraftState(false)
+    await admin.fillPageEntry({
+      body: "This entry is now published and should be visible in the public explorer.",
+    })
+    await admin.publishEntry()
+
+    const publishedFile = await fs.readFile(draftJourneyFile, "utf8")
+    expect(publishedFile).toContain("draft: false")
+
+    await admin.gotoAdmin()
+    await admin.filterByState("Published")
+    await admin.searchCollection(title)
+    await expect(page.getByRole("link", { name: title, exact: true })).toBeVisible()
+
+    await buildSite()
+    await publicSite.navigateTo(draftJourneySlug)
+    await expect(publicPage.getByRole("heading", { name: title })).toBeVisible()
+    await expect(publicPage.getByText("now published and should be visible")).toBeVisible()
+
+    await publicSite.navigateTo("")
+    await publicSite.expectExplorerLink(title)
+
+    await publicPage.close()
   })
 })

@@ -1,9 +1,11 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "installCommand": "npm install",
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin", "destination": "/static/admin/index.html" },
-    { "source": "/admin/", "destination": "/static/admin/index.html" }
+    { "source": "/admin", "destination": "/static/admin/index" },
+    { "source": "/admin/", "destination": "/static/admin/index" }
   ]
 }

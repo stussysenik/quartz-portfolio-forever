@@ -16,7 +16,7 @@ export class SitePage extends BasePage {
   }
 
   async navigateTo(slug: string) {
-    const path = slug ? `/${slug}.html` : "/"
+    const path = slug ? `/${slug}` : "/"
     await this.goto(path)
   }
 
@@ -54,14 +54,23 @@ export class SitePage extends BasePage {
   async verifySpaNavigation(fromSlug: string, toSlug: string) {
     await this.navigateTo(fromSlug)
     const startUrl = await this.getCurrentUrl()
-    
+
     const link = this.page.locator(`a[href="/${toSlug}"], a[href="./${toSlug}"]`).first()
     if (await link.isVisible()) {
+      await link.scrollIntoViewIfNeeded()
       await link.click()
-      await this.page.waitForTimeout(500)
-      const endUrl = await this.getCurrentUrl()
+      await this.page.waitForURL(new RegExp(`/${toSlug}(?:$|[#?])`))
+      const endUrl = this.page.url()
       expect(endUrl).not.toBe(startUrl)
       expect(endUrl).toContain(toSlug)
     }
+  }
+
+  async expectExplorerLink(title: string) {
+    await expect(this.page.getByRole("link", { name: title, exact: true })).toBeVisible()
+  }
+
+  async expectExplorerLinkMissing(title: string) {
+    await expect(this.page.getByRole("link", { name: title, exact: true })).toHaveCount(0)
   }
 }

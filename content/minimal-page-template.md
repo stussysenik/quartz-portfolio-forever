@@ -3,7 +3,7 @@ title: "Minimal Page Template"
 description: "The smallest useful Quartz page template."
 date: 2026-04-26
 tags:
-  - templates
+  - site-templates
 draft: false
 ---
 

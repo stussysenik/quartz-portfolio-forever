@@ -6,7 +6,7 @@ const port = Number(process.env.PORT || 8080)
 const server = http.createServer((request, response) => {
   return handler(request, response, {
     public: "public",
-    cleanUrls: false,
+    cleanUrls: true,
   })
 })
 

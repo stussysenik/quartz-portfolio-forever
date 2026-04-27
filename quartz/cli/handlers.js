@@ -23,6 +23,7 @@ import {
   popContentFolder,
   stashContentFolder,
 } from "./helpers.js"
+import { findAvailablePort, listenOnAvailablePort } from "./serve.js"
 import {
   UPSTREAM_NAME,
   QUARTZ_SOURCE_BRANCH,
@@ -347,10 +348,18 @@ export async function handleBuild(argv) {
   if (argv.serve) {
     const connections = []
     clientRefresh = () => connections.forEach((conn) => conn.send("rebuild"))
+    const preferredPort = argv.port
+    const preferredWsPort = argv.wsPort
 
     if (argv.baseDir !== "" && !argv.baseDir.startsWith("/")) {
       argv.baseDir = "/" + argv.baseDir
     }
+
+    argv.port = await findAvailablePort(argv.port)
+    argv.wsPort = await findAvailablePort(argv.wsPort)
+
+    const wss = new WebSocketServer({ port: argv.wsPort })
+    wss.on("connection", (ws) => connections.push(ws))
 
     await build(clientRefresh)
     const server = http.createServer(async (req, res) => {
@@ -453,9 +462,23 @@ export async function handleBuild(argv) {
       return serve()
     })
 
-    server.listen(argv.port)
-    const wss = new WebSocketServer({ port: argv.wsPort })
-    wss.on("connection", (ws) => connections.push(ws))
+    argv.port = await listenOnAvailablePort(server, argv.port)
+    if (argv.port !== preferredPort) {
+      console.log(
+        styleText(
+          "yellow",
+          `Port ${preferredPort} is already in use, serving Quartz on ${argv.port} instead.`,
+        ),
+      )
+    }
+    if (argv.wsPort !== preferredWsPort) {
+      console.log(
+        styleText(
+          "yellow",
+          `Port ${preferredWsPort} is already in use, using ${argv.wsPort} for hot reload instead.`,
+        ),
+      )
+    }
     console.log(
       styleText(
         "cyan",

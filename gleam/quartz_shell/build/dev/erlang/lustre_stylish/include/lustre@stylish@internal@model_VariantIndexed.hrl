@@ -1,0 +1,1 @@
+-record(variant_indexed, {name :: binary(), index :: integer()}).

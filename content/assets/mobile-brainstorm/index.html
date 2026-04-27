@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stüssy Senik Mobile Brainstorm</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe6;
+        --bg-2: #f4efe6;
+        --panel: #f4efe6;
+        --panel-strong: #f4efe6;
+        --ink: #15120d;
+        --muted: #6d6558;
+        --line: #15120d;
+        --accent: #d6ff38;
+        --accent-deep: #51663b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px;
+        font-family: "Rubik", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      main {
+        width: min(1200px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .panel {
+        border: 2px solid var(--line);
+        border-radius: 0;
+        background: var(--panel);
+      }
+
+      .controls {
+        padding: 24px;
+        display: grid;
+        gap: 24px;
+        align-content: start;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent-deep);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Rubik", "Helvetica Neue", sans-serif;
+        font-size: clamp(2.2rem, 2vw + 1.4rem, 3.3rem);
+        line-height: 0.94;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .group h2 {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .segmented {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        border: 2px solid var(--line);
+        background: var(--panel-strong);
+        color: var(--ink);
+        border-radius: 0;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 0.94rem;
+        cursor: pointer;
+        transition: none;
+      }
+
+      button:hover {
+        transform: none;
+      }
+
+      button.active {
+        background: var(--accent);
+        border-color: rgba(21, 18, 13, 0.58);
+      }
+
+      .tokens {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .token {
+        padding: 12px;
+        border-radius: 0;
+        border: 2px solid var(--line);
+        background: var(--panel-strong);
+      }
+
+      .swatch {
+        width: 100%;
+        height: 42px;
+        border-radius: 0;
+        margin-bottom: 10px;
+        border: 2px solid var(--line);
+      }
+
+      .preview-shell {
+        padding: 24px;
+        display: grid;
+        place-items: center;
+      }
+
+      .phone {
+        width: min(390px, 100%);
+        min-height: 780px;
+        border-radius: 0;
+        padding: 14px;
+        background: var(--ink);
+      }
+
+      .screen {
+        min-height: 752px;
+        border-radius: 0;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      .screen-inner {
+        padding: 16px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .mobile-header,
+      .context-card,
+      .hero-card,
+      .proof-card,
+      .timeline-card {
+        border: 2px solid var(--line);
+        background: var(--panel-strong);
+      }
+
+      .mobile-header {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 0;
+      }
+
+      .mobile-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        font-family: "Rubik", "Helvetica Neue", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 0;
+        border: 2px solid var(--line);
+        background: var(--panel-strong);
+      }
+
+      .search {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 0;
+        border: 2px solid var(--line);
+        background: var(--panel-strong);
+        color: var(--muted);
+      }
+
+      .context-card {
+        border-radius: 0;
+        padding: 14px;
+      }
+
+      .context-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .context-title {
+        margin: 0;
+        font-family: "Rubik", "Helvetica Neue", sans-serif;
+        font-size: 2.15rem;
+        line-height: 0.94;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .hero-card {
+        border-radius: 0;
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .signal {
+        display: inline-flex;
+        width: fit-content;
+        padding: 0.4rem 0.75rem;
+        border-radius: 0;
+        background: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero-copy {
+        font-size: 1.08rem;
+        line-height: 1.52;
+      }
+
+      .proof-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .proof-card,
+      .timeline-card {
+        border-radius: 0;
+        padding: 14px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .proof-label,
+      .timeline-label {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .proof-title,
+      .timeline-title {
+        margin: 0;
+        font-size: 1.1rem;
+        line-height: 1.2;
+      }
+
+      .note {
+        padding: 14px;
+        border-radius: 0;
+        background: rgba(21, 18, 13, 0.92);
+        color: #faf6ef;
+      }
+
+      .note strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--accent);
+      }
+
+      body[data-contrast="soft"] .screen {
+        --bg: #f6f2ea;
+        --bg-2: #eee7dc;
+        --panel-strong: #fffdf8;
+      }
+
+      body[data-contrast="boost"] .screen {
+        --bg: #efe7d9;
+        --bg-2: #e2d7c4;
+        --panel-strong: #fff8ed;
+        --muted: #51493d;
+      }
+
+      body[data-contrast="boost"] .mobile-header,
+      body[data-contrast="boost"] .context-card,
+      body[data-contrast="boost"] .hero-card,
+      body[data-contrast="boost"] .proof-card,
+      body[data-contrast="boost"] .timeline-card {
+        border-color: rgba(21, 18, 13, 0.28);
+      }
+
+      @media (max-width: 920px) {
+        body {
+          padding: 18px;
+        }
+
+        main {
+          grid-template-columns: 1fr;
+        }
+
+        .preview-shell {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body data-view="home" data-contrast="balanced">
+    <main>
+      <section class="panel controls" aria-label="Mockup controls">
+        <div class="stack">
+          <p class="eyebrow">Mockup</p>
+          <h1>Mobile direction before the real build locks in.</h1>
+          <p>
+            This preview keeps the Stüssy Senik palette grounded in warm bone, ink, and acid
+            signal green. It is meant to make hierarchy obvious on a phone, even late at night.
+          </p>
+        </div>
+
+        <div class="group">
+          <h2>Surface</h2>
+          <div class="segmented" data-controls="view">
+            <button class="active" data-value="home" type="button">Home</button>
+            <button data-value="cv" type="button">CV</button>
+            <button data-value="works" type="button">Works</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2>Contrast</h2>
+          <div class="segmented" data-controls="contrast">
+            <button data-value="soft" type="button">Soft Night</button>
+            <button class="active" data-value="balanced" type="button">Balanced</button>
+            <button data-value="boost" type="button">Boosted</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2>Palette</h2>
+          <div class="tokens">
+            <div class="token">
+              <div class="swatch" style="background:#f4efe6"></div>
+              <strong>Bone Light</strong>
+              <p>Night-friendly light mode base instead of harsh pure white.</p>
+            </div>
+            <div class="token">
+              <div class="swatch" style="background:#15120d"></div>
+              <strong>Ink Black</strong>
+              <p>Primary type color for titles, labels, and proof surfaces.</p>
+            </div>
+            <div class="token">
+              <div class="swatch" style="background:#6d6558"></div>
+              <strong>Editorial Taupe</strong>
+              <p>Muted text that still stays readable on a phone.</p>
+            </div>
+            <div class="token">
+              <div class="swatch" style="background:#d6ff38"></div>
+              <strong>Signal Lime</strong>
+              <p>Reserved for emphasis, selected controls, and quick scanning.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="note">
+          <strong>Home Direction</strong>
+          Clear brand row, search second, then a single proof-first hero card. No washed-out meta
+          text, no duplicated giant headings competing at the top.
+        </div>
+      </section>
+
+      <section class="panel preview-shell" aria-label="Phone preview">
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-inner">
+              <section class="mobile-header">
+                <div class="mobile-header-top">
+                  <div class="brand">Stüssy Senik</div>
+                  <div class="actions">
+                    <div class="icon" aria-hidden="true"></div>
+                    <div class="icon" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="search">Search proofs, labs, and CV signal</div>
+              </section>
+
+              <section class="context-card">
+                <div class="context-top">
+                  <h2 class="context-title" id="context-title">Home</h2>
+                  <div class="meta" id="context-meta">Identity first</div>
+                </div>
+                <p id="context-copy">
+                  The mobile top area should orient immediately: who you are, what this page is,
+                  and where the proof lives next.
+                </p>
+              </section>
+
+              <section class="hero-card">
+                <span class="signal" id="signal">Design Engineer</span>
+                <div class="hero-copy" id="hero-copy">
+                  Proof-first landing surface with stronger contrast, tighter spacing, and one
+                  obvious next action.
+                </div>
+              </section>
+
+              <section class="proof-grid" id="proof-grid"></section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const content = {
+        home: {
+          noteTitle: "Home Direction",
+          noteBody:
+            "Clear brand row, search second, then a single proof-first hero card. No washed-out meta text, no duplicated giant headings competing at the top.",
+          contextTitle: "Home",
+          contextMeta: "Identity first",
+          contextCopy:
+            "The mobile top area should orient immediately: who you are, what this page is, and where the proof lives next.",
+          signal: "Design Engineer",
+          hero:
+            "Proof-first landing surface with stronger contrast, tighter spacing, and one obvious next action.",
+          cards: [
+            ["Proof Surface", "Works / CV / Labs", "Turn the table into stacked proof cards that scan in one thumb pass."],
+            ["Status", "Available now", "Availability becomes a strong card instead of fading into body copy."],
+            ["Signal", "AI-native products", "Use lime only for directional emphasis, not decoration."],
+          ],
+        },
+        cv: {
+          noteTitle: "CV Direction",
+          noteBody:
+            "Reduce top clutter, keep the name and role crisp, and make timeline entries feel like readable cards rather than a long gray wall.",
+          contextTitle: "CV",
+          contextMeta: "Resume, not clutter",
+          contextCopy:
+            "The CV page should feel like a clean stack of proof blocks with calm metadata and strong labels.",
+          signal: "Timeline",
+          hero:
+            "Experience, education, and language proof compressed into cards with readable muted text and clearer separators.",
+          cards: [
+            ["2026", "Attendu", "AI/ML Growth Product Design Engineer with outcomes and toolstack visible at a glance."],
+            ["2024", "Wavelength Radio", "Editorial rhythm instead of endless bullets and faint separators."],
+            ["Languages", "EN / 中文 / CZ / DE", "Data tables stay readable and high-contrast on light mode."],
+          ],
+        },
+        works: {
+          noteTitle: "Works Direction",
+          noteBody:
+            "Keep the editorial energy, but remove the washed-out labels and make every project module feel touch-ready and legible.",
+          contextTitle: "Works",
+          contextMeta: "Editorial, still readable",
+          contextCopy:
+            "Media cards can stay cinematic without sacrificing contrast. Labels, captions, and project metadata need enough ink to survive mobile.",
+          signal: "Live Surfaces",
+          hero:
+            "Images and videos stay full-width, labels stay readable, and the project list becomes a confident vertical sequence.",
+          cards: [
+            ["Media Cuts", "Photo / Video", "The category chips stay dark and crisp; the format labels no longer fade away."],
+            ["Projects", "2026 / 2025 / 2024", "Each project reads as a compact artifact with one clear action."],
+            ["Metrics", "Tools / Categories", "Tables stay framed and readable instead of feeling like low-contrast leftovers."],
+          ],
+        },
+      }
+
+      const proofGrid = document.getElementById("proof-grid")
+      const contextTitle = document.getElementById("context-title")
+      const contextMeta = document.getElementById("context-meta")
+      const contextCopy = document.getElementById("context-copy")
+      const signal = document.getElementById("signal")
+      const heroCopy = document.getElementById("hero-copy")
+      const note = document.getElementById("note")
+
+      const render = () => {
+        const view = document.body.dataset.view
+        const state = content[view]
+
+        contextTitle.textContent = state.contextTitle
+        contextMeta.textContent = state.contextMeta
+        contextCopy.textContent = state.contextCopy
+        signal.textContent = state.signal
+        heroCopy.textContent = state.hero
+        note.innerHTML = `<strong>${state.noteTitle}</strong>${state.noteBody}`
+        proofGrid.innerHTML = state.cards
+          .map(
+            ([label, title, copy]) => `
+              <article class="proof-card">
+                <div class="proof-label">${label}</div>
+                <h3 class="proof-title">${title}</h3>
+                <p>${copy}</p>
+              </article>
+            `,
+          )
+          .join("")
+      }
+
+      const activate = (group, value) => {
+        document.body.dataset[group] = value
+        document.querySelectorAll(`[data-controls="${group}"] button`).forEach((button) => {
+          button.classList.toggle("active", button.dataset.value === value)
+        })
+        render()
+      }
+
+      document.querySelectorAll("[data-controls]").forEach((group) => {
+        group.addEventListener("click", (event) => {
+          const button = event.target.closest("button")
+          if (!button) return
+          activate(group.dataset.controls, button.dataset.value)
+        })
+      })
+
+      render()
+    </script>
+  </body>
+</html>

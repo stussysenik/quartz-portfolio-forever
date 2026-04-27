@@ -3,7 +3,7 @@ title: "Atomic Rich Template"
 description: "Copy-paste template showing the broadest useful Quartz + Obsidian authoring patterns."
 date: 2026-04-26
 tags:
-  - templates
+  - site-templates
   - authoring
   - quartz
 aliases:
@@ -36,24 +36,31 @@ cssclasses:
 
 ## Hero Media
 
-![Replace with alt text](/assets/your-image.png)
+![assets/your-image.png](/assets/editorial-photo-01.svg)
 
-![[assets/your-image.png]]
-
-<video controls preload="metadata" src="/assets/your-video.mp4"></video>
-
-<audio controls src="/assets/your-audio.mp3"></audio>
+![[assets/editorial-photo-02.svg]]
 
 <iframe
   src="/assets/embedded-demo/index.html"
-  title="<Embed title>"
+  title="Embedded demo placeholder"
   width="100%"
   height="520"
 ></iframe>
 
+> [!tip] Media placeholders
+> This published template uses real local placeholder assets so the page stays clean in preview and production. Replace them with your own files in `content/assets/` when you duplicate the template.
+
+```html
+<video controls preload="metadata" poster="/assets/editorial-video-poster.svg">
+  <source src="/assets/your-video.mp4" type="video/mp4" />
+</video>
+
+<audio controls src="/assets/your-audio.mp3"></audio>
+```
+
 ## Core Idea
 
-Write the plain-language explanation here. Use **bold**, *italics*, ==highlight==, `inline code`, and footnotes when useful.[^note]
+Write the plain-language explanation here. Use **bold**, _italics_, ==highlight==, `inline code`, and footnotes when useful.[^note]
 
 This paragraph can hold a block reference if you want to transclude or deep-link to it later. ^core-idea
 
@@ -63,9 +70,9 @@ This paragraph can hold a block reference if you want to transclude or deep-link
 - Link to a heading: [[works#2026]]
 - Link with custom text: [[works#2026|See 2026 projects]]
 - Link to a block after renaming the page: [[your-page-slug#^core-idea|Reference the core idea block]]
-- Embed a whole note: ![[related-note]]
-- Embed one section: ![[related-note#section-name]]
-- Embed one block: ![[related-note#^block-id]]
+- Embed a whole note: `![[related-note]]`
+- Embed one section: `![[related-note#section-name]]`
+- Embed one block: `![[related-note#^block-id]]`
 
 ## Structured Sections
 
@@ -115,10 +122,10 @@ This paragraph can hold a block reference if you want to transclude or deep-link
 
 ## Table
 
-| Area | Decision | Why |
-|------|----------|-----|
-| Design | <Choice> | <Reason> |
-| Tech | <Choice> | <Reason> |
+| Area    | Decision | Why      |
+| ------- | -------- | -------- |
+| Design  | <Choice> | <Reason> |
+| Tech    | <Choice> | <Reason> |
 | Content | <Choice> | <Reason> |
 
 ## Quote
@@ -174,11 +181,11 @@ $$
 
 ## Data / Evidence
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Load time | <x> | <y> |
-| Conversion | <x> | <y> |
-| Accuracy | <x> | <y> |
+| Metric     | Before | After |
+| ---------- | ------ | ----- |
+| Load time  | <x>    | <y>   |
+| Conversion | <x>    | <y>   |
+| Accuracy   | <x>    | <y>   |
 
 ## External References
 

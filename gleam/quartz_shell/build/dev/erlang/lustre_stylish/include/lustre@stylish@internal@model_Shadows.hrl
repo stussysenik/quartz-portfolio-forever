@@ -1,0 +1,1 @@
+-record(shadows, {class :: binary(), shadow :: binary()}).

@@ -11,9 +11,44 @@
         box-sizing: border-box;
       }
       body {
+        --cms-accent: #006b21;
+        --cms-accent-strong: #0b4a1b;
+        --cms-accent-soft: rgba(0, 107, 33, 0.14);
         margin: 0;
         padding: 0;
         background: #f8f9fa;
+        accent-color: var(--cms-accent);
+      }
+      a {
+        color: var(--cms-accent) !important;
+      }
+      a:hover,
+      button:hover,
+      [role="button"]:hover {
+        color: var(--cms-accent-strong) !important;
+      }
+      button[class*="buttonActive"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      [role="switch"][aria-checked="true"] {
+        color: var(--cms-accent) !important;
+        border-color: var(--cms-accent) !important;
+      }
+      button[class*="buttonActive"],
+      [role="switch"][aria-checked="true"] {
+        background-color: var(--cms-accent-soft) !important;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus,
+      button:focus-visible,
+      a:focus-visible,
+      [role="button"]:focus-visible,
+      [role="switch"]:focus-visible,
+      [contenteditable="true"]:focus {
+        outline: 2px solid var(--cms-accent) !important;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 3px var(--cms-accent-soft) !important;
       }
       #loading {
         display: flex;
@@ -54,21 +89,14 @@
     </script>
     <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
-    <script>
+    <script type="module">
+      import { buildCloudinaryMediaLibrary, resolveCmsEnvironment } from "./config.shared.js"
       ;(async function () {
         var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app"
-        var isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")
-        var siteUrl = isLocalhost ? window.location.origin : canonicalSiteUrl
-        var localPort = Number(window.location.port || 0)
-        var localProxyPort = Number.isFinite(localPort) && localPort > 0 ? localPort + 1 : 8081
-        var cmsProxyUrl = isLocalhost
-          ? window.location.protocol +
-            "//" +
-            window.location.hostname +
-            ":" +
-            localProxyPort +
-            "/api/v1"
-          : canonicalSiteUrl + "/api/v1"
+        var environment = resolveCmsEnvironment(window.location, canonicalSiteUrl)
+        var isLocalhost = environment.isLocalDevelopment
+        var siteUrl = environment.siteUrl
+        var cmsProxyUrl = environment.cmsProxyUrl
 
         var cloudinaryMediaLibrary = null
         if (!isLocalhost) {
@@ -76,16 +104,7 @@
             var resp = await fetch("/api/cloudinary-config")
             if (resp.ok) {
               var data = await resp.json()
-              cloudinaryMediaLibrary = {
-                name: "cloudinary",
-                output_filename_only: false,
-                config: {
-                  cloud_name: data.cloudName,
-                  api_key: data.apiKey,
-                  use_transformations: true,
-                  default_transformations: [[{ quality: "auto", fetch_format: "auto" }]],
-                },
-              }
+              cloudinaryMediaLibrary = buildCloudinaryMediaLibrary(data)
             }
           } catch (e) {
             console.warn("Cloudinary not available — media stored in content/assets:", e.message)

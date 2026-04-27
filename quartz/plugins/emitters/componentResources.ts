@@ -5,7 +5,8 @@ import { QuartzEmitterPlugin } from "../types"
 import spaRouterScript from "../../components/scripts/spa.inline"
 // @ts-ignore
 import popoverScript from "../../components/scripts/popover.inline"
-import styles from "../../styles/custom.scss"
+import baseStyles from "../../styles/base.scss"
+import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
 import { BuildCtx } from "../../util/ctx"
 import { QuartzComponent } from "../../components/types"
@@ -109,6 +110,19 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   } else if (cfg.analytics?.provider === "plausible") {
     const plausibleHost = cfg.analytics.host ?? "https://plausible.io"
     componentResources.afterDOMLoaded.push(`
+      const hostname = String(location.hostname || '').replace(/^\\[|\\]$/g, '').toLowerCase();
+      const isPrivateIpv4Host = /^(10|192\\.168|172\\.(1[6-9]|2\\d|3[0-1]))(?:\\.\\d{1,3}){2}$/i.test(hostname);
+      const isLocalAnalyticsHost =
+        /^(localhost|0\\.0\\.0\\.0|127(?:\\.\\d{1,3}){3}|::1)$/i.test(hostname) ||
+        isPrivateIpv4Host ||
+        hostname.endsWith('.local') ||
+        (location.protocol === 'http:' && !hostname.includes('.'));
+
+      if (isLocalAnalyticsHost) {
+        window.plausible = window.plausible || function () {};
+        return;
+      }
+
       const plausibleScript = document.createElement('script');
       plausibleScript.src = '${plausibleHost}/js/script.manual.js';
       plausibleScript.setAttribute('data-domain', location.hostname);
@@ -263,6 +277,49 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
       document.dispatchEvent(event)
     `)
   }
+
+  // Lustre Glow script
+  componentResources.afterDOMLoaded.push(`
+(function() {
+  const lustreGlow = () => {
+    let container = document.getElementById("lustre-glow-container")
+    if (!container) {
+      container = document.createElement("div")
+      container.id = "lustre-glow-container"
+      document.body.appendChild(container)
+    }
+
+    let mouseX = 0
+    let mouseY = 0
+    let currentX = 0
+    let currentY = 0
+
+    const handleMouseMove = (e) => {
+      mouseX = e.clientX
+      mouseY = e.clientY
+    }
+
+    const updateGlow = () => {
+      currentX += (mouseX - currentX) * 0.1
+      currentY += (mouseY - currentY) * 0.1
+      if (container) {
+        container.style.background = \`radial-gradient(600px circle at \${currentX}px \${currentY}px, var(--lustre-glow), transparent 40%)\`
+      }
+      requestAnimationFrame(updateGlow)
+    }
+
+    window.addEventListener("mousemove", handleMouseMove)
+    updateGlow()
+  }
+
+  document.addEventListener("nav", () => {
+    lustreGlow()
+  })
+  
+  // Initial load
+  lustreGlow()
+})()
+  `)
 }
 
 // This emitter should not update the `resources` parameter. If it does, partial
@@ -326,8 +383,9 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       const stylesheet = joinStyles(
         ctx.cfg.configuration.theme,
         googleFontsStyleSheet,
+        baseStyles,
         ...componentResources.css,
-        styles,
+        customStyles,
       )
 
       const [prescript, postscript] = await Promise.all([

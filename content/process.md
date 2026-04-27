@@ -1,9 +1,9 @@
 ---
 title: Process — How the Work Gets Done
 description: Problem → Constraint → Metric. A transparent look at the design engineering methodology.
+cssclasses:
+  - portfolio-page
 ---
-
-# Process
 
 > How the work gets done. Problem → Constraint → Metric.
 
@@ -38,10 +38,11 @@ This portfolio follows three mentors:
 Deep dive into the problem space. Understand constraints, audit existing solutions, identify opportunities.
 
 **Questions I ask:**
+
 - What is the core user need?
 - What are the technical constraints?
 - What has already been tried and failed?
-- What would make this *delightful*, not just functional?
+- What would make this _delightful_, not just functional?
 
 ---
 
@@ -59,6 +60,7 @@ Deep dive into the problem space. Understand constraints, audit existing solutio
 Rapid iteration through code sketches, visual experiments, and technical proof-of-concepts.
 
 **Methods:**
+
 - Code sketches in CodePen or local sandbox
 - Visual moodboards and type studies
 - Technical spikes for uncertain technologies
@@ -80,6 +82,7 @@ Rapid iteration through code sketches, visual experiments, and technical proof-o
 Transform rough prototypes into production-ready artifacts. Details matter.
 
 **Checklist:**
+
 - [ ] Responsive from 320px to 3840px
 - [ ] WCAG AA minimum (AAA on accessible theme)
 - [ ] Performance budget met (< 3s LCP)
@@ -100,6 +103,7 @@ Transform rough prototypes into production-ready artifacts. Details matter.
 Deploy to the world. Write about the journey. Share the source.
 
 **Deliverables:**
+
 - Live URL with real data
 - Case study documenting decisions
 - Open source when possible
@@ -109,27 +113,27 @@ Deploy to the world. Write about the journey. Share the source.
 
 ## Tools & Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Astro 6 + Svelte 5 + React 19 |
-| Backend | Convex (real-time, 26 tables) |
-| CMS | Sanity (editorial with live preview) |
-| Styling | Pure CSS + OKLCH design tokens |
-| Type System | TypeScript end-to-end |
-| Testing | Playwright + Vitest |
-| Graphics | Three.js · WebGL · WebGPU · WASM |
+| Layer       | Technology                           |
+| ----------- | ------------------------------------ |
+| Framework   | Astro 6 + Svelte 5 + React 19        |
+| Backend     | Convex (real-time, 26 tables)        |
+| CMS         | Sanity (editorial with live preview) |
+| Styling     | Pure CSS + OKLCH design tokens       |
+| Type System | TypeScript end-to-end                |
+| Testing     | Playwright + Vitest                  |
+| Graphics    | Three.js · WebGL · WebGPU · WASM     |
 
 ---
 
 ## Metrics That Matter
 
-| Metric | Target | Why |
-|--------|--------|-----|
-| Time to Interactive | < 3s | Perception of speed |
-| Lighthouse Performance | > 90 | Objective quality |
-| Accessibility Score | > 95 | Inclusion is non-negotiable |
-| Responsive Range | 320px–3840px | Every device is a first-class citizen |
-| Test Coverage | > 80% | Confidence to refactor |
+| Metric                 | Target       | Why                                   |
+| ---------------------- | ------------ | ------------------------------------- |
+| Time to Interactive    | < 3s         | Perception of speed                   |
+| Lighthouse Performance | > 90         | Objective quality                     |
+| Accessibility Score    | > 95         | Inclusion is non-negotiable           |
+| Responsive Range       | 320px–3840px | Every device is a first-class citizen |
+| Test Coverage          | > 80%        | Confidence to refactor                |
 
 ---
 
