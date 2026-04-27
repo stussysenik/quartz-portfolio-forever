@@ -1,1 +1,0 @@
-import { main } from '../../build/dev/javascript/quartz_shell/quartz_shell.mjs'; main();

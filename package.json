@@ -12,10 +12,9 @@
     "url": "https://github.com/jackyzha0/quartz.git"
   },
   "scripts": {
-    "build:lustre-shell": "node scripts/build-lustre-shell.mjs",
     "quartz": "./quartz/bootstrap-cli.mjs",
-    "dev": "npm run build:lustre-shell && ./quartz/bootstrap-cli.mjs build --serve",
-    "build": "npm run build:lustre-shell && ./quartz/bootstrap-cli.mjs build",
+    "dev": "./quartz/bootstrap-cli.mjs build --serve",
+    "build": "./quartz/bootstrap-cli.mjs build",
     "new": "node scripts/new-page.mjs",
     "cms:proxy": "decap-server",
     "docs": "./quartz/bootstrap-cli.mjs build --serve -d docs",
@@ -43,6 +42,7 @@
     "quartz": "./quartz/bootstrap-cli.mjs"
   },
   "dependencies": {
+    "@ast-grep/cli": "^0.42.1",
     "@clack/prompts": "^0.11.0",
     "@floating-ui/dom": "^1.7.4",
     "@myriaddreamin/rehype-typst": "^0.6.0",

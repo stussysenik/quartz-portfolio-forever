@@ -1,1 +1,0 @@
--record(layout_options, {options :: list(lustre@stylish:layout_option())}).

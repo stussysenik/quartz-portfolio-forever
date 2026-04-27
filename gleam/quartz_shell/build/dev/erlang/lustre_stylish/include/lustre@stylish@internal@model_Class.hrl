@@ -1,1 +1,0 @@
--record(class, {flag :: integer(), class :: binary()}).

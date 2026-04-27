@@ -1,1 +1,0 @@
--record(embedded, {outer :: binary(), inner :: binary()}).

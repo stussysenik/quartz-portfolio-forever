@@ -24,8 +24,8 @@ import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import TemporalExplorer from "./TemporalExplorer"
-import LustreShell from "./LustreShell"
 import PortfolioNav from "./PortfolioNav"
+import HighlightDial from "./HighlightDial"
 
 export {
   ArticleTitle,
@@ -34,6 +34,7 @@ export {
   FolderContent,
   Darkmode,
   ReaderMode,
+  HighlightDial,
   Head,
   PageTitle,
   ContentMeta,
@@ -54,6 +55,5 @@ export {
   Flex,
   ConditionalRender,
   TemporalExplorer,
-  LustreShell,
   PortfolioNav,
 }

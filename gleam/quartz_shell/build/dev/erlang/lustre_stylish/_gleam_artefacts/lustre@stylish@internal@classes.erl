@@ -1,1 +1,0 @@
--module(lustre@stylish@internal@classes).

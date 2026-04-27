@@ -1,1 +1,0 @@
--record(max, {max :: integer(), length :: lustre@stylish@internal@model:length()}).

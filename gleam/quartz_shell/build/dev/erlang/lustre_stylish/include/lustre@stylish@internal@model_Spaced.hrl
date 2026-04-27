@@ -1,1 +1,0 @@
--record(spaced, {class :: binary(), x :: integer(), y :: integer()}).

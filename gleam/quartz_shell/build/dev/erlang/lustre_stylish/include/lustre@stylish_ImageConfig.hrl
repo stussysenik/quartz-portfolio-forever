@@ -1,1 +1,0 @@
--record(image_config, {src :: binary(), description :: binary()}).

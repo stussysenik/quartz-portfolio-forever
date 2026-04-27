@@ -1,1 +1,0 @@
--record(font_size, {size :: integer()}).

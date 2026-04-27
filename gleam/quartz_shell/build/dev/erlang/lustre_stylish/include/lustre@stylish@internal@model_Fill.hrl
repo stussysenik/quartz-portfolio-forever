@@ -1,1 +1,0 @@
--record(fill, {portion :: integer()}).

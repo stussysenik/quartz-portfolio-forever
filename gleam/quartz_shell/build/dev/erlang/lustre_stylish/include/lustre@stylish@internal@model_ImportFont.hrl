@@ -1,1 +1,0 @@
--record(import_font, {name :: binary(), url :: binary()}).
