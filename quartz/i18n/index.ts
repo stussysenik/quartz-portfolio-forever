@@ -1,1 +1,1 @@
-export * from "../components/i18n"
+export * from '../components/i18n'

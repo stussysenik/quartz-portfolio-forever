@@ -1,13 +1,13 @@
-import path from "path"
-import fs from "fs"
-import { BuildCtx } from "../../util/ctx"
-import { FilePath, FullSlug, joinSegments } from "../../util/path"
-import { Readable } from "stream"
+import fs from 'fs'
+import path from 'path'
+import type { Readable } from 'stream'
+import type { BuildCtx } from '../../util/ctx'
+import { type FilePath, type FullSlug, joinSegments } from '../../util/path'
 
 type WriteOptions = {
   ctx: BuildCtx
   slug: FullSlug
-  ext: `.${string}` | ""
+  ext: `.${string}` | ''
   content: string | Buffer | Readable
 }
 

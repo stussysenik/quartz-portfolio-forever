@@ -1,20 +1,19 @@
-import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import style from "./styles/temporalExplorer.scss"
-
-// @ts-ignore
-import script from "./scripts/temporalExplorer.inline"
-import { classNames } from "../util/lang"
+import { classNames } from '../util/lang'
+// @ts-expect-error
+import script from './scripts/temporalExplorer.inline'
+import style from './styles/temporalExplorer.scss'
+import type { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from './types'
 
 interface Options {
   title?: string
   limit: number
-  defaultSort: "velocity" | "recent" | "commits" | "backlinks"
+  defaultSort: 'velocity' | 'recent' | 'commits' | 'backlinks'
 }
 
 const defaultOptions: Options = {
-  title: "Pulse",
+  title: 'Pulse',
   limit: 8,
-  defaultSort: "velocity",
+  defaultSort: 'velocity',
 }
 
 export default ((userOpts?: Partial<Options>) => {
@@ -23,7 +22,7 @@ export default ((userOpts?: Partial<Options>) => {
   const TemporalExplorer: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
     return (
       <section
-        class={classNames(displayClass, "temporal-explorer")}
+        class={classNames(displayClass, 'temporal-explorer')}
         data-limit={opts.limit}
         data-default-sort={opts.defaultSort}
       >

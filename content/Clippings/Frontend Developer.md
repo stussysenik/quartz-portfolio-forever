@@ -40,7 +40,7 @@ We have the pleasure of partnering with some of the world's most exciting startu
 
 We are looking for a Frontend Developer who is motivated to build world-class websites using the best technologies.
 
-You'll work closely with our design and art teams to bring ideas to life. Crafting smooth interactions and high-performing sites. Collaboration is key here. We expect you to care about the details, push for better solutions, and contribute with a strong sense of craft.
+**You'll work closely with our design and art teams to bring ideas to life. Crafting smooth interactions and high-performing sites. Collaboration is key here. We expect you to care about the details, push for better solutions, and contribute with a strong sense of craft.**
 
 We're growing in quality, not size. We're a small team and want to keep it that way. Which means every new addition has to raise the bar.
 
@@ -50,7 +50,7 @@ The role is remote, but most of our team works in GMT-3 (ART), and our clients a
 
 Carry projects end-to-end. Our environment is super collaborative, and we help each other out all the time, but anyone should be able to start and deliver a project.
 
-Work on a fire stack: Next.js, TypeScript, Vercel.
+**Work on a fire stack: Next.js, TypeScript, Vercel.**
 
 Work hand-in-hand with designers to bring Figma prototypes to life in the browser.
 

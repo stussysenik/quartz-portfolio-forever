@@ -1,25 +1,26 @@
-import { QuartzEmitterPlugin } from "../types"
-import { QuartzComponentProps } from "../../components/types"
-import HeaderConstructor from "../../components/Header"
-import BodyConstructor from "../../components/Body"
-import { pageResources, renderPage } from "../../components/renderPage"
-import { ProcessedContent, QuartzPluginData, defaultProcessedContent } from "../vfile"
-import { FullPageLayout } from "../../cfg"
-import path from "path"
+import path from 'path'
+import { defaultListPageLayout, sharedPageComponents } from '../../../quartz.layout'
+import type { FullPageLayout } from '../../cfg'
+import { FolderContent } from '../../components'
+import BodyConstructor from '../../components/Body'
+import HeaderConstructor from '../../components/Header'
+import { pageResources, renderPage } from '../../components/renderPage'
+import type { QuartzComponentProps } from '../../components/types'
+import { i18n, type TRANSLATIONS } from '../../i18n'
+import type { BuildCtx } from '../../util/ctx'
 import {
-  FullSlug,
-  SimpleSlug,
-  stripSlashes,
+  type FullSlug,
   joinSegments,
   pathToRoot,
+  type SimpleSlug,
   simplifySlug,
-} from "../../util/path"
-import { defaultListPageLayout, sharedPageComponents } from "../../../quartz.layout"
-import { FolderContent } from "../../components"
-import { write } from "./helpers"
-import { i18n, TRANSLATIONS } from "../../i18n"
-import { BuildCtx } from "../../util/ctx"
-import { StaticResources } from "../../util/resources"
+  stripSlashes,
+} from '../../util/path'
+import type { StaticResources } from '../../util/resources'
+import type { QuartzEmitterPlugin } from '../types'
+import { defaultProcessedContent, type ProcessedContent, type QuartzPluginData } from '../vfile'
+import { write } from './helpers'
+
 interface FolderPageOptions extends FullPageLayout {
   sort?: (f1: QuartzPluginData, f2: QuartzPluginData) => number
 }
@@ -35,7 +36,7 @@ async function* processFolderInfo(
     SimpleSlug,
     ProcessedContent,
   ][]) {
-    const slug = joinSegments(folder, "index") as FullSlug
+    const slug = joinSegments(folder, 'index') as FullSlug
     const [tree, file] = folderContent
     const cfg = ctx.cfg.configuration
     const externalResources = pageResources(pathToRoot(slug), resources)
@@ -54,7 +55,7 @@ async function* processFolderInfo(
       ctx,
       content,
       slug,
-      ext: ".html",
+      ext: '.html',
     })
   }
 }
@@ -69,7 +70,7 @@ function computeFolderInfo(
     [...folders].map((folder) => [
       folder,
       defaultProcessedContent({
-        slug: joinSegments(folder, "index") as FullSlug,
+        slug: joinSegments(folder, 'index') as FullSlug,
         frontmatter: {
           title: `${i18n(locale).pages.folderContent.folder}: ${folder}`,
           tags: [],
@@ -90,11 +91,11 @@ function computeFolderInfo(
 }
 
 function _getFolders(slug: FullSlug): SimpleSlug[] {
-  var folderName = path.dirname(slug ?? "") as SimpleSlug
+  var folderName = path.dirname(slug ?? '') as SimpleSlug
   const parentFolderNames = [folderName]
 
-  while (folderName !== ".") {
-    folderName = path.dirname(folderName ?? "") as SimpleSlug
+  while (folderName !== '.') {
+    folderName = path.dirname(folderName ?? '') as SimpleSlug
     parentFolderNames.push(folderName)
   }
   return parentFolderNames
@@ -113,7 +114,7 @@ export const FolderPage: QuartzEmitterPlugin<Partial<FolderPageOptions>> = (user
   const Body = BodyConstructor()
 
   return {
-    name: "FolderPage",
+    name: 'FolderPage',
     getQuartzComponents() {
       return [
         Head,
@@ -136,7 +137,7 @@ export const FolderPage: QuartzEmitterPlugin<Partial<FolderPageOptions>> = (user
         allFiles.flatMap((data) => {
           return data.slug
             ? _getFolders(data.slug).filter(
-                (folderName) => folderName !== "." && folderName !== "tags",
+                (folderName) => folderName !== '.' && folderName !== 'tags',
               )
             : []
         }),
@@ -155,7 +156,7 @@ export const FolderPage: QuartzEmitterPlugin<Partial<FolderPageOptions>> = (user
         if (!changeEvent.file) continue
         const slug = changeEvent.file.data.slug!
         const folders = _getFolders(slug).filter(
-          (folderName) => folderName !== "." && folderName !== "tags",
+          (folderName) => folderName !== '.' && folderName !== 'tags',
         )
         folders.forEach((folder) => affectedFolders.add(folder))
       }

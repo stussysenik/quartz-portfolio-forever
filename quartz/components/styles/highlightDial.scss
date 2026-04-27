@@ -1,0 +1,29 @@
+@use "../../styles/variables.scss" as *;
+
+.highlight-dial {
+  display: flex;
+  align-items: center;
+  padding: $space-s 0;
+  border-top: 1px solid var(--border-muted);
+  margin-top: $space-m;
+}
+
+.dial-container {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.4rem;
+}
+
+.dial-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 0; // Stick to the brutalist sharp edges
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.1s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 0 var(--dark);
+  }
+}

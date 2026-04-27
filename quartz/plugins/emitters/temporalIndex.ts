@@ -1,27 +1,27 @@
-import { execFileSync } from "child_process"
-import { joinSegments, FullSlug, SimpleSlug, simplifySlug } from "../../util/path"
-import { QuartzEmitterPlugin } from "../types"
-import { write } from "./helpers"
+import { execFileSync } from 'child_process'
+import { type FullSlug, joinSegments, type SimpleSlug, simplifySlug } from '../../util/path'
 import {
   computeTemporalMetrics,
   getTemporalGitLogArgs,
   parseTemporalGitLog,
-  TemporalIndexEntry,
-} from "../../util/temporal"
+  type TemporalIndexEntry,
+} from '../../util/temporal'
+import type { QuartzEmitterPlugin } from '../types'
+import { write } from './helpers'
 
 interface Options {
   slug: FullSlug
 }
 
 const defaultOptions: Options = {
-  slug: "static/temporalIndex" as FullSlug,
+  slug: 'static/temporalIndex' as FullSlug,
 }
 
 export const TemporalIndex: QuartzEmitterPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
 
   return {
-    name: "TemporalIndex",
+    name: 'TemporalIndex',
     async *emit(ctx, content) {
       const slugBySimple = new Map<SimpleSlug, FullSlug>()
       const backlinkCounts = new Map<SimpleSlug, number>()
@@ -45,22 +45,22 @@ export const TemporalIndex: QuartzEmitterPlugin<Partial<Options>> = (userOpts) =
         .map(([_tree, file]) => {
           const relativePath = joinSegments(ctx.argv.directory, file.data.relativePath!) as string
           const simpleSlug = simplifySlug(file.data.slug!)
-          let rawGitLog = ""
+          let rawGitLog = ''
 
           try {
-            rawGitLog = execFileSync("git", getTemporalGitLogArgs(relativePath), {
+            rawGitLog = execFileSync('git', getTemporalGitLogArgs(relativePath), {
               cwd: process.cwd(),
-              encoding: "utf8",
-              stdio: ["ignore", "pipe", "ignore"],
+              encoding: 'utf8',
+              stdio: ['ignore', 'pipe', 'ignore'],
             })
           } catch {
-            rawGitLog = ""
+            rawGitLog = ''
           }
 
           const backlinkCount = backlinkCounts.get(simpleSlug) ?? 0
           const temporal = computeTemporalMetrics(
             parseTemporalGitLog(rawGitLog),
-            file.data.text ?? "",
+            file.data.text ?? '',
             backlinkCount,
           )
 
@@ -90,7 +90,9 @@ export const TemporalIndex: QuartzEmitterPlugin<Partial<Options>> = (userOpts) =
           const rightUpdated = right.temporal.updatedAt
             ? new Date(right.temporal.updatedAt).getTime()
             : 0
-          const leftUpdated = left.temporal.updatedAt ? new Date(left.temporal.updatedAt).getTime() : 0
+          const leftUpdated = left.temporal.updatedAt
+            ? new Date(left.temporal.updatedAt).getTime()
+            : 0
           if (rightUpdated !== leftUpdated) return rightUpdated - leftUpdated
 
           return left.title.localeCompare(right.title)
@@ -99,7 +101,7 @@ export const TemporalIndex: QuartzEmitterPlugin<Partial<Options>> = (userOpts) =
       yield write({
         ctx,
         slug: opts.slug,
-        ext: ".json",
+        ext: '.json',
         content: JSON.stringify(entries),
       })
     },

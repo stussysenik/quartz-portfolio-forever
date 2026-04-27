@@ -32,16 +32,16 @@ export type TemporalIndexEntry = {
   temporal: TemporalMetrics
 }
 
-const COMMIT_MARKER = "__QUARTZ_TEMPORAL_COMMIT__"
+const COMMIT_MARKER = '__QUARTZ_TEMPORAL_COMMIT__'
 const DAY_MS = 24 * 60 * 60 * 1000
 
 export function getTemporalGitLogArgs(relativePath: string): string[] {
   return [
-    "log",
-    "--follow",
+    'log',
+    '--follow',
     `--format=${COMMIT_MARKER}%n%H%x09%aI%x09%an`,
-    "--numstat",
-    "--",
+    '--numstat',
+    '--',
     relativePath,
   ]
 }
@@ -78,7 +78,7 @@ export function parseTemporalGitLog(raw: string): TemporalCommit[] {
       flush()
       const metadata = lines[++idx]
       if (!metadata) continue
-      const [hash, isoDate, author] = metadata.split("\t")
+      const [hash, isoDate, author] = metadata.split('\t')
       if (!hash || !isoDate || !author) continue
       current = {
         hash,
@@ -90,12 +90,12 @@ export function parseTemporalGitLog(raw: string): TemporalCommit[] {
       continue
     }
 
-    if (!current || line === "") continue
-    const [rawAdditions, rawDeletions] = line.split("\t")
+    if (!current || line === '') continue
+    const [rawAdditions, rawDeletions] = line.split('\t')
     if (!rawAdditions || !rawDeletions) continue
 
-    const additions = rawAdditions === "-" ? 0 : Number.parseInt(rawAdditions, 10)
-    const deletions = rawDeletions === "-" ? 0 : Number.parseInt(rawDeletions, 10)
+    const additions = rawAdditions === '-' ? 0 : Number.parseInt(rawAdditions, 10)
+    const deletions = rawDeletions === '-' ? 0 : Number.parseInt(rawDeletions, 10)
     if (!Number.isNaN(additions)) current.additions += additions
     if (!Number.isNaN(deletions)) current.deletions += deletions
   }
@@ -106,7 +106,7 @@ export function parseTemporalGitLog(raw: string): TemporalCommit[] {
 
 export function countWords(text: string): number {
   const trimmed = text.trim()
-  if (trimmed === "") {
+  if (trimmed === '') {
     return 0
   }
 
@@ -122,8 +122,12 @@ export function computeVelocityScore(input: {
   const changeWeight = Math.min(Math.abs(input.recentNetChange30d), 500) / 25
   const backlinkWeight = Math.min(input.backlinkCount, 20) * 0.5
   return Number.parseFloat(
-    (input.recentCommitCount7d * 8 + input.recentCommitCount30d * 2 + changeWeight + backlinkWeight)
-      .toFixed(2),
+    (
+      input.recentCommitCount7d * 8 +
+      input.recentCommitCount30d * 2 +
+      changeWeight +
+      backlinkWeight
+    ).toFixed(2),
   )
 }
 
@@ -151,13 +155,19 @@ export function computeTemporalMetrics(
     }
   }
 
-  const sorted = [...commits].sort((left, right) => left.authoredAt.getTime() - right.authoredAt.getTime())
+  const sorted = [...commits].sort(
+    (left, right) => left.authoredAt.getTime() - right.authoredAt.getTime(),
+  )
   const authors = new Set(sorted.map((commit) => commit.author))
   const additions = sorted.reduce((sum, commit) => sum + commit.additions, 0)
   const deletions = sorted.reduce((sum, commit) => sum + commit.deletions, 0)
 
-  const recent7d = sorted.filter((commit) => now.getTime() - commit.authoredAt.getTime() <= 7 * DAY_MS)
-  const recent30d = sorted.filter((commit) => now.getTime() - commit.authoredAt.getTime() <= 30 * DAY_MS)
+  const recent7d = sorted.filter(
+    (commit) => now.getTime() - commit.authoredAt.getTime() <= 7 * DAY_MS,
+  )
+  const recent30d = sorted.filter(
+    (commit) => now.getTime() - commit.authoredAt.getTime() <= 30 * DAY_MS,
+  )
 
   const recentNetChange7d = recent7d.reduce(
     (sum, commit) => sum + commit.additions - commit.deletions,

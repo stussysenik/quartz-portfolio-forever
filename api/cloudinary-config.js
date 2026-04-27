@@ -5,10 +5,10 @@ export default function handler(req, res) {
   if (!cloudName || !apiKey) {
     res.status(200).json({
       enabled: false,
-      missing: [!cloudName && "CLOUDINARY_CLOUD_NAME", !apiKey && "CLOUDINARY_API_KEY"].filter(
+      missing: [!cloudName && 'CLOUDINARY_CLOUD_NAME', !apiKey && 'CLOUDINARY_API_KEY'].filter(
         Boolean,
       ),
-      setup: "Add CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY to Vercel environment variables.",
+      setup: 'Add CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY to Vercel environment variables.',
     })
     return
   }

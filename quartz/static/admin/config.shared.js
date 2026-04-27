@@ -1,7 +1,7 @@
 function normalizeHostname(hostname) {
-  return String(hostname || "")
+  return String(hostname || '')
     .trim()
-    .replace(/^\[|\]$/g, "")
+    .replace(/^\[|\]$/g, '')
     .toLowerCase()
 }
 
@@ -24,8 +24,8 @@ export function isLocalDevelopmentHost(hostname, protocol, canonicalHost) {
   return (
     isLoopbackHost(normalizedHost) ||
     isPrivateIpv4Address(normalizedHost) ||
-    normalizedHost.endsWith(".local") ||
-    (protocol === "http:" && !normalizedHost.includes("."))
+    normalizedHost.endsWith('.local') ||
+    (protocol === 'http:' && !normalizedHost.includes('.'))
   )
 }
 
@@ -53,13 +53,13 @@ export function buildCloudinaryMediaLibrary(data) {
   }
 
   return {
-    name: "cloudinary",
+    name: 'cloudinary',
     output_filename_only: false,
     config: {
       cloud_name: data.cloudName,
       api_key: data.apiKey,
       use_transformations: true,
-      default_transformations: [[{ quality: "auto", fetch_format: "auto" }]],
+      default_transformations: [[{ quality: 'auto', fetch_format: 'auto' }]],
     },
   }
 }

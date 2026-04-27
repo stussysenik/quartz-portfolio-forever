@@ -15,3 +15,6 @@ replit.nix
 .env.*.local
 tests/results
 tests/report
+
+*storybook.log
+storybook-static

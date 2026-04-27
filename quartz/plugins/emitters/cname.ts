@@ -1,7 +1,7 @@
-import { QuartzEmitterPlugin } from "../types"
-import { write } from "./helpers"
-import { styleText } from "util"
-import { FullSlug } from "../../util/path"
+import { styleText } from 'util'
+import type { FullSlug } from '../../util/path'
+import type { QuartzEmitterPlugin } from '../types'
+import { write } from './helpers'
 
 export function extractDomainFromBaseUrl(baseUrl: string) {
   const url = new URL(`https://${baseUrl}`)
@@ -9,11 +9,11 @@ export function extractDomainFromBaseUrl(baseUrl: string) {
 }
 
 export const CNAME: QuartzEmitterPlugin = () => ({
-  name: "CNAME",
+  name: 'CNAME',
   async emit(ctx) {
     if (!ctx.cfg.configuration.baseUrl) {
       console.warn(
-        styleText("yellow", "CNAME emitter requires `baseUrl` to be set in your configuration"),
+        styleText('yellow', 'CNAME emitter requires `baseUrl` to be set in your configuration'),
       )
       return []
     }
@@ -25,8 +25,8 @@ export const CNAME: QuartzEmitterPlugin = () => ({
     const path = await write({
       ctx,
       content,
-      slug: "CNAME" as FullSlug,
-      ext: "",
+      slug: 'CNAME' as FullSlug,
+      ext: '',
     })
     return [path]
   },

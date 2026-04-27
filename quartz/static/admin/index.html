@@ -91,7 +91,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     <script type="module">
       import { buildCloudinaryMediaLibrary, resolveCmsEnvironment } from "./config.shared.js"
-      ;(async function () {
+      ;(async () => {
         var canonicalSiteUrl = "https://quartz-portfolio-forever.vercel.app"
         var environment = resolveCmsEnvironment(window.location, canonicalSiteUrl)
         var isLocalhost = environment.isLocalDevelopment
@@ -251,7 +251,7 @@
             .replace(/%%[\s\S]*?%%/g, "")
             .replace(
               /!\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g,
-              function (_match, target, anchor, alt) {
+              (_match, target, anchor, alt) => {
                 var href = normalizeAssetPath(String(target || "").trim()) + (anchor || "")
                 var text = String(alt || target || "").trim()
                 return "![" + text + "](" + href + ")"
@@ -259,7 +259,7 @@
             )
             .replace(
               /\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g,
-              function (_match, target, anchor, text) {
+              (_match, target, anchor, text) => {
                 var cleanTarget = String(target || "")
                   .trim()
                   .replace(/\.md$/i, "")
@@ -302,9 +302,7 @@
                       ? h(
                           "ul",
                           { key: "tags", className: "cms-preview-tags" },
-                          tagItems.map(function (tag, index) {
-                            return h("li", { key: index }, String(tag))
-                          }),
+                          tagItems.map((tag, index) => h("li", { key: index }, String(tag))),
                         )
                       : null,
                   ]),
@@ -321,7 +319,7 @@
         if (CMS.registerEventListener) {
           CMS.registerEventListener({
             name: "preSave",
-            handler: function (event) {
+            handler: (event) => {
               var entry = event.entry
               var data = entry.get("data")
               var now = new Date().toISOString()
@@ -353,7 +351,7 @@
 
         var loading = document.getElementById("loading")
         if (loading) {
-          setTimeout(function () {
+          setTimeout(() => {
             loading.style.display = "none"
           }, 600)
         }

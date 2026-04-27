@@ -1,5 +1,8 @@
-import { QuartzTransformerPlugin } from "../types"
-import rehypePrettyCode, { Options as CodeOptions, Theme as CodeTheme } from "rehype-pretty-code"
+import rehypePrettyCode, {
+  type Options as CodeOptions,
+  type Theme as CodeTheme,
+} from 'rehype-pretty-code'
+import type { QuartzTransformerPlugin } from '../types'
 
 interface Theme extends Record<string, CodeTheme> {
   light: CodeTheme
@@ -13,8 +16,8 @@ interface Options {
 
 const defaultOptions: Options = {
   theme: {
-    light: "github-light",
-    dark: "github-dark",
+    light: 'github-light',
+    dark: 'github-dark',
   },
   keepBackground: false,
 }
@@ -23,7 +26,7 @@ export const SyntaxHighlighting: QuartzTransformerPlugin<Partial<Options>> = (us
   const opts: CodeOptions = { ...defaultOptions, ...userOpts }
 
   return {
-    name: "SyntaxHighlighting",
+    name: 'SyntaxHighlighting',
     htmlPlugins() {
       return [[rehypePrettyCode, opts]]
     },

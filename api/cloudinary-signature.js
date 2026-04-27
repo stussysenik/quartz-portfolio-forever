@@ -1,4 +1,4 @@
-import crypto from "crypto"
+import crypto from 'crypto'
 
 export default function handler(req, res) {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME
@@ -7,11 +7,11 @@ export default function handler(req, res) {
 
   if (!cloudName || !apiKey || !apiSecret) {
     res.status(500).json({
-      error: "Cloudinary credentials not configured",
+      error: 'Cloudinary credentials not configured',
       missing: [
-        !cloudName && "CLOUDINARY_CLOUD_NAME",
-        !apiKey && "CLOUDINARY_API_KEY",
-        !apiSecret && "CLOUDINARY_API_SECRET",
+        !cloudName && 'CLOUDINARY_CLOUD_NAME',
+        !apiKey && 'CLOUDINARY_API_KEY',
+        !apiSecret && 'CLOUDINARY_API_SECRET',
       ].filter(Boolean),
     })
     return
@@ -22,12 +22,12 @@ export default function handler(req, res) {
   const sortedParams = Object.keys(paramsToSign)
     .sort()
     .map((k) => `${k}=${paramsToSign[k]}`)
-    .join("&")
+    .join('&')
 
   const signature = crypto
-    .createHash("sha1")
+    .createHash('sha1')
     .update(sortedParams + apiSecret)
-    .digest("hex")
+    .digest('hex')
 
   res.status(200).json({
     cloudName,

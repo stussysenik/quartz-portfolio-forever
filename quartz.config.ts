@@ -1,5 +1,5 @@
-import { QuartzConfig } from "./quartz/cfg"
-import * as Plugin from "./quartz/plugins"
+import type { QuartzConfig } from './quartz/cfg'
+import * as Plugin from './quartz/plugins'
 
 /**
  * Quartz 4 Configuration
@@ -8,47 +8,47 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Stüssy Senik",
-    pageTitleSuffix: " · Design Engineer & CV Researcher",
+    pageTitle: 'Stüssy Senik',
+    pageTitleSuffix: ' · Design Engineer & CV Researcher',
     enableSPA: true,
     enablePopovers: true,
     analytics: {
-      provider: "plausible",
+      provider: 'plausible',
     },
-    locale: "en-US",
-    baseUrl: "quartz-portfolio-forever.vercel.app",
-    ignorePatterns: ["private", "templates", ".obsidian"],
-    defaultDateType: "modified",
+    locale: 'en-US',
+    baseUrl: 'quartz-portfolio-forever.vercel.app',
+    ignorePatterns: ['private', 'templates', '.obsidian'],
+    defaultDateType: 'modified',
     theme: {
-      fontOrigin: "googleFonts",
+      fontOrigin: 'googleFonts',
       cdnCaching: true,
       typography: {
-        header: "IBM Plex Sans",
-        body: "IBM Plex Sans",
-        code: "IBM Plex Mono",
+        header: 'IBM Plex Sans',
+        body: 'IBM Plex Sans',
+        code: 'IBM Plex Mono',
       },
       colors: {
         lightMode: {
-          light: "#f7f6f1",
-          lightgray: "#dfddd4",
-          gray: "#6f6a5f",
-          darkgray: "#27231d",
-          dark: "#111111",
-          secondary: "#111111",
-          tertiary: "#4a4a42",
-          highlight: "rgba(178, 128, 18, 0.12)",
-          textHighlight: "rgba(178, 128, 18, 0.24)",
+          light: '#f7f6f1',
+          lightgray: '#dfddd4',
+          gray: '#6f6a5f',
+          darkgray: '#27231d',
+          dark: '#111111',
+          secondary: '#111111',
+          tertiary: '#4a4a42',
+          highlight: 'rgba(204, 255, 0, 0.2)',
+          textHighlight: 'rgba(204, 255, 0, 0.4)',
         },
         darkMode: {
-          light: "#10100f",
-          lightgray: "#242320",
-          gray: "#908b80",
-          darkgray: "#f1eee6",
-          dark: "#fbfaf6",
-          secondary: "#fbfaf6",
-          tertiary: "#d8d3c7",
-          highlight: "rgba(210, 170, 76, 0.18)",
-          textHighlight: "rgba(210, 170, 76, 0.26)",
+          light: '#10100f',
+          lightgray: '#242320',
+          gray: '#908b80',
+          darkgray: '#f1eee6',
+          dark: '#fbfaf6',
+          secondary: '#fbfaf6',
+          tertiary: '#d8d3c7',
+          highlight: 'rgba(204, 255, 0, 0.25)',
+          textHighlight: 'rgba(204, 255, 0, 0.45)',
         },
       },
     },
@@ -57,21 +57,21 @@ const config: QuartzConfig = {
     transformers: [
       Plugin.FrontMatter(),
       Plugin.CreatedModifiedDate({
-        priority: ["frontmatter", "git", "filesystem"],
+        priority: ['frontmatter', 'git', 'filesystem'],
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
-          dark: "github-dark",
+          light: 'github-light',
+          dark: 'github-dark',
         },
         keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
-      Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
+      Plugin.CrawlLinks({ markdownLinkResolution: 'shortest' }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      Plugin.Latex({ renderEngine: 'katex' }),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [

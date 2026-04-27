@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test"
+import type { Page } from '@playwright/test'
 
 export interface PerformanceMetrics {
   lcp: number | null
@@ -15,11 +15,11 @@ export interface PerformanceMetrics {
 export async function measurePerformanceMetrics(page: Page): Promise<PerformanceMetrics> {
   const metrics = await page.evaluate(() => {
     const perf = performance
-    const nav = perf.getEntriesByType("navigation")[0] as PerformanceNavigationTiming
-    const paint = perf.getEntriesByType("paint")
+    const nav = perf.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
+    const paint = perf.getEntriesByType('paint')
 
-    const fcpEntry = paint.find((p) => p.name === "first-contentful-paint")
-    const lcpEntries = (perf as any).getEntriesByType?.("largest-contentful-paint") || []
+    const fcpEntry = paint.find((p) => p.name === 'first-contentful-paint')
+    const lcpEntries = (perf as any).getEntriesByType?.('largest-contentful-paint') || []
     const lcpEntry = lcpEntries[lcpEntries.length - 1]
 
     return {
@@ -39,10 +39,10 @@ export async function measurePerformanceMetrics(page: Page): Promise<Performance
 
       const observer = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          if (entry.entryType === "layout-shift" && !(entry as any).hadRecentInput) {
+          if (entry.entryType === 'layout-shift' && !(entry as any).hadRecentInput) {
             cls += (entry as any).value
           }
-          if (entry.entryType === "first-input") {
+          if (entry.entryType === 'first-input') {
             fid = (entry as any).processingStart - entry.startTime
           }
           if ((entry as any).interactionId) {
@@ -53,7 +53,7 @@ export async function measurePerformanceMetrics(page: Page): Promise<Performance
       })
 
       try {
-        observer.observe({ entryTypes: ["layout-shift", "first-input", "event"] })
+        observer.observe({ entryTypes: ['layout-shift', 'first-input', 'event'] })
       } catch (e) {
         // Some entryTypes may not be supported
       }
@@ -103,6 +103,6 @@ export function assertPerformanceMetrics(metrics: PerformanceMetrics) {
 export async function simulateUserInteraction(page: Page) {
   await page.mouse.move(100, 100)
   await page.mouse.click(100, 100)
-  await page.keyboard.press("Tab")
+  await page.keyboard.press('Tab')
   await page.waitForTimeout(200)
 }

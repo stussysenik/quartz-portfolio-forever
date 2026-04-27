@@ -24,15 +24,15 @@ In this role, you will help communicate Linear's story—what we're building and
 
 **What you'll do**
 
-- Partner with developers to build website and landing pages
-- Work with marketing on branding initiatives
-- Collaborate with other designers and copywriters to develop integrated marketing concepts that can extend across various channels
+- **Partner with developers to build website and landing pages**
+- **Work with marketing on branding initiatives**
+- **Collaborate with other designers and copywriters to develop integrated marketing concepts that can extend across various channels**
 
 **What we're looking for**
 
 - Several years of experience leading and designing interactive web experiences
-- Excellent visual, UI, motion and interactive design skills
-- Eye for good design, attention to detail, and a genuine love for the craft
+- **Excellent visual, UI, motion and interactive design skills**
+- **Eye for good design, attention to detail, and a genuine love for the craft**
 
 **What we offer**
 

@@ -1,9 +1,9 @@
-import { QuartzTransformerPlugin } from "../types"
-import remarkBreaks from "remark-breaks"
+import remarkBreaks from 'remark-breaks'
+import type { QuartzTransformerPlugin } from '../types'
 
 export const HardLineBreaks: QuartzTransformerPlugin = () => {
   return {
-    name: "HardLineBreaks",
+    name: 'HardLineBreaks',
     markdownPlugins() {
       return [remarkBreaks]
     },

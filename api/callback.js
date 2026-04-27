@@ -4,20 +4,24 @@ export default async function handler(req, res) {
   const clientSecret = process.env.GITHUB_OAUTH_CLIENT_SECRET
 
   if (!clientId || !clientSecret) {
-    res.status(500).send("OAuth credentials not configured. Add GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET to Vercel environment variables.")
+    res
+      .status(500)
+      .send(
+        'OAuth credentials not configured. Add GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET to Vercel environment variables.',
+      )
     return
   }
 
   if (!code) {
-    res.status(400).send("Missing authorization code from GitHub.")
+    res.status(400).send('Missing authorization code from GitHub.')
     return
   }
 
-  const tokenRes = await fetch("https://github.com/login/oauth/access_token", {
-    method: "POST",
+  const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+    method: 'POST',
     headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
     },
     body: JSON.stringify({
       client_id: clientId,
@@ -35,7 +39,7 @@ export default async function handler(req, res) {
 
   const token = data.access_token
 
-  res.setHeader("Content-Type", "text/html")
+  res.setHeader('Content-Type', 'text/html')
   res.send(`<!DOCTYPE html>
 <html>
 <head><title>Auth Success</title></head>

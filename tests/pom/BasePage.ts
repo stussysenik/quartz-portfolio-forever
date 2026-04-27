@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test"
+import type { Page } from '@playwright/test'
 
 export class BasePage {
   readonly page: Page
@@ -9,7 +9,7 @@ export class BasePage {
 
   async goto(path: string) {
     await this.page.goto(path)
-    await this.page.waitForLoadState("domcontentloaded")
+    await this.page.waitForLoadState('domcontentloaded')
   }
 
   async getTitle(): Promise<string> {
@@ -21,10 +21,10 @@ export class BasePage {
   }
 
   async getText(selector: string): Promise<string> {
-    return (await this.page.locator(selector).textContent()) || ""
+    return (await this.page.locator(selector).textContent()) || ''
   }
 
   async waitForElement(selector: string, timeout = 5000) {
-    await this.page.locator(selector).waitFor({ state: "visible", timeout })
+    await this.page.locator(selector).waitFor({ state: 'visible', timeout })
   }
 }

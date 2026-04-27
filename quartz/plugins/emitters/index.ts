@@ -1,13 +1,13 @@
-export { ContentPage } from "./contentPage"
-export { TagPage } from "./tagPage"
-export { FolderPage } from "./folderPage"
-export { ContentIndex as ContentIndex } from "./contentIndex"
-export { AliasRedirects } from "./aliases"
-export { Assets } from "./assets"
-export { Static } from "./static"
-export { Favicon } from "./favicon"
-export { ComponentResources } from "./componentResources"
-export { NotFoundPage } from "./404"
-export { CNAME } from "./cname"
-export { CustomOgImages } from "./ogImage"
-export { TemporalIndex } from "./temporalIndex"
+export { NotFoundPage } from './404'
+export { AliasRedirects } from './aliases'
+export { Assets } from './assets'
+export { CNAME } from './cname'
+export { ComponentResources } from './componentResources'
+export { ContentIndex } from './contentIndex'
+export { ContentPage } from './contentPage'
+export { Favicon } from './favicon'
+export { FolderPage } from './folderPage'
+export { CustomOgImages } from './ogImage'
+export { Static } from './static'
+export { TagPage } from './tagPage'
+export { TemporalIndex } from './temporalIndex'

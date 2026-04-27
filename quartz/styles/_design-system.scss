@@ -1,0 +1,56 @@
+// Design System Tokens: Czech functionalism + Google Material
+$ds-font-primary: 'Geist', 'Inter', -apple-system, system-ui, sans-serif;
+$ds-font-mono: 'Geist Mono', 'Fira Code', monospace;
+
+$ds-colors: (
+  light: (
+    bg: #ffffff,
+    fg: #111111,
+    accent: #0055ff,
+    muted: #666666,
+    border: #eeeeee,
+    surface: #f9f9f9,
+  ),
+  dark: (
+    bg: #0a0a0a,
+    fg: #eeeeee,
+    accent: #3388ff,
+    muted: #999999,
+    border: #222222,
+    surface: #151515,
+  )
+);
+
+$ds-spacing: (
+  0: 0,
+  1: 4px,
+  2: 8px,
+  3: 16px,
+  4: 24px,
+  5: 32px,
+  6: 64px,
+);
+
+$ds-shadows: (
+  sm: '0 1px 2px rgba(0,0,0,0.05)',
+  md: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)',
+  lg: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05)',
+);
+
+// Google UI/UX Motion
+$ds-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+$ds-motion-duration-sm: 150ms;
+$ds-motion-duration-md: 250ms;
+
+@mixin ds-surface($theme: light) {
+  $colors: map-get($ds-colors, $theme);
+  background-color: map-get($colors, bg);
+  color: map-get($colors, fg);
+}
+
+@mixin ds-focus {
+  &:focus-visible {
+    outline: 2px solid map-get(map-get($ds-colors, light), accent);
+    outline-offset: 2px;
+  }
+}

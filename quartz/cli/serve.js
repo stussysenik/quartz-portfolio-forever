@@ -1,9 +1,9 @@
-import http from "node:http"
+import http from 'node:http'
 
 function getBoundPort(server) {
   const address = server.address()
-  if (!address || typeof address !== "object") {
-    throw new Error("Server bound without a numeric port")
+  if (!address || typeof address !== 'object') {
+    throw new Error('Server bound without a numeric port')
   }
 
   return address.port
@@ -24,18 +24,18 @@ export async function listenOnAvailablePort(server, preferredPort, maxAttempts =
           resolve()
         }
         const cleanup = () => {
-          server.off("error", onError)
-          server.off("listening", onListening)
+          server.off('error', onError)
+          server.off('listening', onListening)
         }
 
-        server.once("error", onError)
-        server.once("listening", onListening)
+        server.once('error', onError)
+        server.once('listening', onListening)
         server.listen(candidatePort)
       })
 
       return getBoundPort(server)
     } catch (error) {
-      if (error?.code !== "EADDRINUSE") {
+      if (error?.code !== 'EADDRINUSE') {
         throw error
       }
     }
@@ -65,7 +65,10 @@ export async function findAvailablePort(preferredPort, maxAttempts = 10) {
       return availablePort
     } catch (error) {
       await closeServer(server)
-      if (error?.code !== "EADDRINUSE" && !`${error?.message ?? ""}`.includes("No available port")) {
+      if (
+        error?.code !== 'EADDRINUSE' &&
+        !`${error?.message ?? ''}`.includes('No available port')
+      ) {
         throw error
       }
     }
