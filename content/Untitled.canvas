@@ -1,0 +1,8 @@
+{
+	"nodes":[
+		{"id":"bfedd9983b4c6d48","x":-620,"y":-180,"width":360,"height":100,"type":"text","text":"my mind is thinking about how i could connect rescript with my react workflow"},
+		{"id":"b04e2e9a9cf2efb7","x":-220,"y":-60,"width":250,"height":60,"type":"text","text":"nim programming language"},
+		{"id":"febd85d23af9253d","x":-537,"y":128,"width":250,"height":60,"type":"text","text":"invest in the youth"}
+	],
+	"edges":[]
+}
